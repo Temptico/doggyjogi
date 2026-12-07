@@ -1,0 +1,6 @@
+# Cloudflare Pages config for doggyjogi, read by `wrangler pages deploy` and `wrangler pages dev`.
+# Secrets (OMNISEND_API_KEY, META_CAPI_TOKEN, SHEETS_FALLBACK_URL, SHEETS_FALLBACK_TOKEN, META_TEST_EVENT_CODE)
+# are Pages secrets: `npx wrangler pages secret put NAME --project-name doggyjogi`. Never put them here.
+name = "doggyjogi"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"

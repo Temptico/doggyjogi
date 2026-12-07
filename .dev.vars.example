@@ -1,0 +1,9 @@
+# Copy to .dev.vars (git-ignored) for `npm run pages:dev`. In Cloudflare these are Pages secrets.
+OMNISEND_API_KEY=
+META_CAPI_TOKEN=
+# Optional: Events Manager > Test Events code, so server events show up there while testing.
+META_TEST_EVENT_CODE=
+# Optional: Google Apps Script web app URL (apps-script/waitlist-fallback.gs), used when Omnisend fails.
+SHEETS_FALLBACK_URL=
+# Optional: shared secret the Apps Script checks (Script properties > TOKEN).
+SHEETS_FALLBACK_TOKEN=

@@ -1,0 +1,37 @@
+import { langs, type Lang } from '../config'
+import { dict } from '../i18n'
+import { counterpart, type Route } from '../routes'
+
+const label: Record<Lang, { short: string; name: string }> = {
+  sl: { short: 'SL', name: 'Slovenščina' },
+  hr: { short: 'HR', name: 'Hrvatski' },
+}
+
+/** SL / HR links to the same page in the other language. */
+export function LangSwitch({ route, className = '' }: { route: Route; className?: string }) {
+  return (
+    <nav aria-label={dict[route.lang].nav.language} className={className}>
+      <ul className="flex items-center gap-1">
+        {langs.map((l) => {
+          const current = l === route.lang
+          return (
+            <li key={l}>
+              <a
+                href={counterpart(route, l)}
+                hrefLang={l}
+                lang={l}
+                aria-current={current ? 'page' : undefined}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 text-sm font-semibold ${
+                  current ? 'bg-ink text-bg' : 'text-ink hover:bg-line'
+                }`}
+              >
+                <span aria-hidden="true">{label[l].short}</span>
+                <span className="sr-only">{label[l].name}</span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}

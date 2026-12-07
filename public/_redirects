@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects (301). URLs have no trailing slash.
+/hr/ /hr 301
+/sl /  301
+/sl/ / 301
+/privacy /zasebnost 301
+/hr/privacy /hr/privatnost 301
