@@ -5,7 +5,7 @@ import { Layout } from '../components/Layout'
 import { Picture } from '../components/Picture'
 import { Quiz } from '../components/Quiz'
 import { WaitlistForm } from '../components/WaitlistForm'
-import { config, euro } from '../config'
+import { config } from '../config'
 import { dict, fill } from '../i18n'
 import type { PageProps } from '../pageLoaders'
 import type { QuizAnswers, QuizResult } from '../quiz'
@@ -129,9 +129,6 @@ export default function HomePage({ route }: PageProps) {
                   <th scope="col" className="px-4 py-3 font-semibold sm:px-6">
                     {t.sizes.colWeight}
                   </th>
-                  <th scope="col" className="px-4 py-3 font-semibold sm:px-6">
-                    {t.sizes.colPrice}
-                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -144,22 +141,24 @@ export default function HomePage({ route }: PageProps) {
                       {s.length} x {s.width} cm
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap sm:px-6">{weightLabel(s.id, lang)}</td>
-                    <td className="px-4 py-4 font-semibold whitespace-nowrap sm:px-6">
-                      {fill(t.sizes.from, { price: euro(s.priceFrom, lang) })}
-                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="mt-4 flex flex-col gap-1 rounded-3xl border border-line bg-accent-soft p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h3 className="font-sans font-semibold">{t.sizes.bolsterTitle}</h3>
-              <p className="text-sm text-muted">{t.sizes.bolsterText}</p>
-            </div>
-            <p className="font-semibold">{euro(p.bolster.priceFrom, lang)}</p>
+          <p className="mt-3 text-sm text-muted">{t.sizes.dimsNote}</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {p.models.map((id) => (
+              <li key={id} className="rounded-3xl border border-line bg-surface p-5">
+                <h3 className="mb-1 text-xl font-semibold">{t.models[id].name}</h3>
+                <p className="leading-relaxed text-muted">{t.models[id].text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 rounded-3xl border border-line bg-accent-soft p-5">
+            <p className="font-semibold">{t.sizes.price}</p>
+            <p className="mt-1 text-sm">{fill(t.sizes.note, early)}</p>
           </div>
-          <p className="mt-4 text-sm text-muted">{fill(t.sizes.note, early)}</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {p.sizes.map((s) => (
               <li key={s.id}>

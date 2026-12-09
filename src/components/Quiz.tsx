@@ -2,12 +2,26 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import { config, sizeById, type Lang } from '../config'
 import { weightLabel } from '../sizes'
 import { dict, fill } from '../i18n'
-import { ages, jointsOptions, recommend, sleeps, type Age, type Joints, type QuizAnswers, type QuizResult, type Sleep } from '../quiz'
+import {
+  ages,
+  budgets,
+  jointsOptions,
+  recommend,
+  sleeps,
+  urineOptions,
+  type Age,
+  type Budget,
+  type Joints,
+  type QuizAnswers,
+  type QuizResult,
+  type Sleep,
+  type Urine,
+} from '../quiz'
 import { track } from '../tracking'
 import { Picture } from './Picture'
 import { WaitlistForm } from './WaitlistForm'
 
-const STEPS = ['name', 'breed', 'weight', 'age', 'sleep', 'joints'] as const
+const STEPS = ['name', 'breed', 'weight', 'age', 'sleep', 'joints', 'urine', 'budget'] as const
 type Step = (typeof STEPS)[number]
 
 interface Draft {
@@ -17,7 +31,12 @@ interface Draft {
   age?: Age
   sleep?: Sleep
   joints?: Joints
+  urine?: Urine
+  budget?: Budget
 }
+
+type ChoiceKey = 'age' | 'sleep' | 'joints' | 'urine' | 'budget'
+const CHOICES: readonly Step[] = ['age', 'sleep', 'joints', 'urine', 'budget']
 
 /**
  * Size quiz: one question per screen with a progress bar, then the result with the waitlist form.
@@ -46,7 +65,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
   }
 
   function next() {
-    if ((step === 'age' && !draft.age) || (step === 'sleep' && !draft.sleep) || (step === 'joints' && !draft.joints)) {
+    if (CHOICES.includes(step) && !draft[step as ChoiceKey]) {
       setPickError(true)
       return
     }
@@ -66,11 +85,13 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
       age: draft.age!,
       sleep: draft.sleep!,
       joints: draft.joints!,
+      urine: draft.urine!,
+      budget: draft.budget!,
     }
     const result = recommend(answers)
     setDone({ answers, result })
     onComplete(answers, result)
-    track('QuizComplete', { velikost: result.size ?? 'none', u_rob: result.bolster })
+    track('QuizComplete', { velikost: result.size ?? 'none', model: result.model })
   }
 
   function back() {
@@ -91,7 +112,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
   const progressText = fill(t.progress, { step: index + 1, total: STEPS.length })
   const isLast = index === STEPS.length - 1
 
-  const choice = <K extends 'age' | 'sleep' | 'joints'>(key: K, values: readonly NonNullable<Draft[K]>[]) => {
+  const choice = <K extends ChoiceKey>(key: K, values: readonly NonNullable<Draft[K]>[]) => {
     const labels = t[key].options as Record<string, string>
     return (
       <fieldset aria-describedby={pickError ? 'quiz-pick-error' : undefined}>
@@ -119,7 +140,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
   }
 
   const questionId = `quiz-q-${step}`
-  const title = { name: t.name.label, breed: t.breed.label, weight: t.weight.label, age: t.age.label, sleep: t.sleep.label, joints: t.joints.label }[step]
+  const title = t[step].label
 
   return (
     <form
@@ -230,6 +251,8 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
       {step === 'age' && choice('age', ages)}
       {step === 'sleep' && choice('sleep', sleeps)}
       {step === 'joints' && choice('joints', jointsOptions)}
+      {step === 'urine' && choice('urine', urineOptions)}
+      {step === 'budget' && choice('budget', budgets)}
 
       {pickError && (
         <p id="quiz-pick-error" role="alert" className="mt-3 text-sm font-semibold text-[#A3261B]">
@@ -265,6 +288,7 @@ function QuizResultView({
   headingRef: RefObject<HTMLHeadingElement | null>
 }) {
   const t = dict[lang].quiz.result
+  const model = dict[lang].models[result.model]
   const size = result.size ? sizeById(result.size) : null
   const name = answers.dogName
 
@@ -274,7 +298,7 @@ function QuizResultView({
       <div className="grid gap-6 sm:grid-cols-2 sm:items-start">
         <div>
           <h3 ref={headingRef} tabIndex={-1} className="mb-3 text-3xl font-semibold outline-none">
-            {size ? fill(name ? t.titleNamed : t.title, { name, size: size.id }) : t.smallTitle}
+            {size ? fill(name ? t.titleNamed : t.title, { name, size: size.id, model: model.name }) : t.smallTitle}
           </h3>
           {size ? (
             <div className="space-y-3 leading-relaxed">
@@ -282,12 +306,11 @@ function QuizResultView({
                 {fill(t.facts, { length: size.length, width: size.width, weight: weightLabel(size.id, lang) })}
               </p>
               <p>{fill(result.upsized ? t.reasonUpsized : t.reasonWeight, { kg: answers.weightKg })}</p>
-              {result.bolster && <p className="rounded-2xl bg-accent-soft p-4">{t.bolster}</p>}
+              <p className="rounded-2xl bg-accent-soft p-4">{result.model === 'bolster' ? t.reasonBolster : t.reasonFlat}</p>
             </div>
           ) : (
             <div className="space-y-3 leading-relaxed">
               <p>{fill(t.smallText, { kg: answers.weightKg })}</p>
-              {result.bolster && <p className="rounded-2xl bg-accent-soft p-4">{t.bolster}</p>}
             </div>
           )}
         </div>

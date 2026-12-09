@@ -1,7 +1,7 @@
 // Final build gate. Fails the build if dist/ contains:
 // - an en dash or em dash anywhere (house style: plain hyphens only),
 // - a visible TODO,
-// - a visible placeholder in square brackets ([CENA], [KONTAKT E-MAIL], ...) in a production build.
+// - a visible placeholder in square brackets ([VPIŠI E-MAIL], [ROK HRAMBE], ...) in a production build.
 //   A preview build (VITE_PREVIEW=1) may contain them; they are listed instead.
 // It also checks the build env: VITE_PREVIEW must be empty or "1", and a production build must not carry
 // preview content.

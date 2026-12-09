@@ -3,7 +3,7 @@
  * measurement IDs. Components, seo.ts, the build scripts and the Pages Function read from here.
  * All visible copy (SL/HR) lives in src/i18n.ts.
  *
- * Missing data is a visible placeholder in square brackets, e.g. "[CENA]". It may be shown on the site only
+ * Missing data is a visible placeholder in square brackets, e.g. "[VPIŠI E-MAIL]". It may be shown on the site only
  * in a preview build (VITE_PREVIEW=1); scripts/check-dist.js fails a production build while one is left.
  * IDs that are not set yet are empty strings ("") and simply switch the feature off.
  */
@@ -12,17 +12,17 @@ export type Lang = 'sl' | 'hr'
 export const langs: Lang[] = ['sl', 'hr']
 
 export type SizeId = 'M' | 'L' | 'XL'
+/** Two models with the same mattress: flat ("Ravna") and with a bolster built into the removable cover ("Z robom"). */
+export type ModelId = 'flat' | 'bolster'
 
 export interface Size {
   id: SizeId
-  /** Length x width in cm. */
+  /** Length x width of the lying surface in cm (the same for both models). */
   length: number
   width: number
   /** Dog weight range in kg. max null = no upper limit. */
   minKg: number
   maxKg: number | null
-  /** Price "from", in EUR, as shown: a number once known, a placeholder until then. */
-  priceFrom: number | '[CENA]'
   /** Base name in public/images (<image>.webp 1600 wide and <image>-800.webp). Placeholder until it exists. */
   image: string
 }
@@ -43,7 +43,7 @@ export const config = {
 
   contact: {
     /** Google Workspace mailbox on doggyjogi.com (not created yet). */
-    email: '[KONTAKT E-MAIL]',
+    email: '[VPIŠI E-MAIL]',
   },
 
   /** "Last updated" of the privacy policy (ISO). */
@@ -60,12 +60,12 @@ export const config = {
     expandHours: '24-48',
     currency: 'EUR',
     sizes: [
-      { id: 'M', length: 80, width: 60, minKg: 15, maxKg: 25, priceFrom: '[CENA]', image: 'size-m' },
-      { id: 'L', length: 100, width: 70, minKg: 25, maxKg: 40, priceFrom: '[CENA]', image: 'size-l' },
-      { id: 'XL', length: 120, width: 80, minKg: 40, maxKg: null, priceFrom: '[CENA]', image: 'size-xl' },
+      { id: 'M', length: 80, width: 60, minKg: 15, maxKg: 25, image: 'size-m' },
+      { id: 'L', length: 100, width: 70, minKg: 25, maxKg: 40, image: 'size-l' },
+      { id: 'XL', length: 120, width: 80, minKg: 40, maxKg: null, image: 'size-xl' },
     ] as Size[],
-    /** Separate U-shaped bolster on three sides (add-on). */
-    bolster: { priceFrom: '[CENA]' as number | '[CENA]' },
+    /** Models, in display order. Names and descriptions are in src/i18n.ts (models). No prices before launch. */
+    models: ['flat', 'bolster'] as ModelId[],
     heroImage: 'hero',
   },
 
@@ -130,11 +130,7 @@ export const config = {
   video: { youtubeUrl: '' as string, poster: 'video-poster' },
 }
 
-/** True if a value is a placeholder like "[CENA]". */
+/** True if a value is a placeholder like "[VPIŠI E-MAIL]". */
 export const isPlaceholder = (v: unknown): v is string => typeof v === 'string' && /^\[[^\]]+\]$/.test(v)
-
-/** "129 €" or "[CENA] €" (placeholder stays visible in preview builds). */
-export const euro = (v: number | string, lang: Lang) =>
-  typeof v === 'number' ? `${v.toLocaleString(lang === 'hr' ? 'hr-HR' : 'sl-SI')} €` : `${v} €`
 
 export const sizeById = (id: SizeId) => config.product.sizes.find((s) => s.id === id)!

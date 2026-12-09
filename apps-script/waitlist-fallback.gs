@@ -12,7 +12,7 @@
  * After a code change here: Deploy > Manage deployments > edit > New version (the URL stays the same).
  */
 var COLUMNS = [
-  'at', 'email', 'name', 'lang', 'size', 'bolster', 'dogName', 'breed', 'weightKg', 'age', 'sleep', 'joints',
+  'at', 'email', 'name', 'lang', 'size', 'model', 'dogName', 'breed', 'weightKg', 'age', 'sleep', 'joints', 'urine', 'budget',
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'tags', 'eventId', 'ip', 'synced_to_omnisend',
 ]
 

@@ -4,7 +4,7 @@
 declare const __IMAGES__: string[]
 
 interface ImportMetaEnv {
-  /** "1" = preview build (placeholders such as [CENA] allowed). */
+  /** "1" = preview build (placeholders such as [VPIŠI E-MAIL] allowed). */
   readonly VITE_PREVIEW?: string
 }
 

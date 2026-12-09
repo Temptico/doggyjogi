@@ -14,7 +14,7 @@ for the waitlist.
 | --- | --- |
 | `npm run dev` | Dev server on http://localhost:5173 (`/api` is proxied to `npm run pages:dev`) |
 | `npm run build` | ESLint (no warnings), tsc, client + SSR build, prerender, font subsetting, `scripts/check-dist.js` |
-| `npm run build:preview` | Same with `VITE_PREVIEW=1`: visible placeholders such as `[CENA]` are allowed |
+| `npm run build:preview` | Same with `VITE_PREVIEW=1`: visible placeholders such as `[VPIŠI E-MAIL]` are allowed |
 | `npm run preview` | Serves `dist/` on http://localhost:4173 (no Function) |
 | `npm run pages:dev` | Serves `dist/` and the Function with wrangler on http://127.0.0.1:8788 (secrets from `.dev.vars`) |
 | `npm run images` | `media/<name>.(jpg,png,webp)` -> `public/images/<name>.webp` (1600) and `-800.webp`. Commit the result. |
@@ -27,7 +27,7 @@ for the waitlist.
 - `src/i18n.ts`: every visible text, SL and HR side by side.
 - `src/routes.ts`: every page, derived from config. Each route has an HTML entry file (identical copies of
   `index.html`: `hr.html`, `zasebnost.html`, `hr/privatnost.html`, `hvala.html`, `hr/hvala.html`, `404.html`).
-- `src/quiz.ts`: size logic and Omnisend tags, shared by the page and the Function.
+- `src/quiz.ts`: size and model logic (Z robom if the dog sleeps curled up, likes to lean or is a senior) and Omnisend tags, shared by the page and the Function.
 - `seo.ts`: title, description, canonical, hreflang (sl, hr, x-default), OG/Twitter, JSON-LD (Organization +
   WebSite), `sitemap.xml` (lastmod from git), `robots.txt`, `llms.txt`.
 - Only the home pages (`INTERACTIVE` in `src/routes.ts`) load the app JavaScript (quiz and form). The other
@@ -42,8 +42,7 @@ While a value is missing it stays visible in square brackets. The production bui
 
 | Placeholder | Where |
 | --- | --- |
-| `[CENA]` (M, L, XL, U-rob) | `config.product.sizes[].priceFrom`, `config.product.bolster.priceFrom` (numbers in EUR) |
-| `[KONTAKT E-MAIL]` | `config.contact.email` |
+| `[VPIŠI E-MAIL]` | `config.contact.email` |
 | `[PODATKI PODJETJA]` | `config.company.details` (address, registry, OIB) |
 | `[ROK HRAMBE]` | `src/i18n.ts`, privacy policy SL and HR |
 | `[PRAVNA PODLAGA ZA CONVERSIONS API]` | `src/i18n.ts`, privacy policy SL and HR (legal review) |
@@ -63,12 +62,13 @@ No stock photos of other brands.
 checks honeypot, e-mail, consent and a per-IP rate limit (5 per 10 minutes per isolate), then:
 
 1. Omnisend: `POST /v5/contacts`, status `subscribed` with a consent record (source, time, IP, user agent),
-   `firstName`, tags and custom properties (`dog_*`, `recommended_size`, `utm_*`).
+   `firstName`, tags and custom properties (`dog_*`, `budget`, `recommended_size`, `recommended_model`, `utm_*`).
    Tags: `waitlist-doggyjogi`, `jezik-sl|hr`, `velikost-M|L|XL|premajhen`, `teza-30-35`,
-   `starost-mladicek|odrasel|starejsi`, `spanje-stegnjen|zvit|oboje`, `sklepi-da|ne|ne-vem`, `u-rob-priporocen`,
+   `starost-mladicek|odrasel|starejsi`, `spanje-stegnjen|zvit|naslonjen|razlicno`, `sklepi-da|ne|ne-vem`,
+   `urin-da|obcasno|ne`, `budget-do-100|100-150|150-200|200-plus`, `model-ravna|z-robom`,
    `utm-<source>` (or `kviz-ni-izpolnjen` without the quiz).
 2. If Omnisend fails or has no key: Google Sheets through `apps-script/waitlist-fallback.gs` (setup in the file).
-3. Meta Conversions API: `Lead` with hashed e-mail, IP, user agent, `_fbp`/`_fbc`, `velikost`, and the same
+3. Meta Conversions API: `Lead` with hashed e-mail, IP, user agent, `_fbp`/`_fbc`, `velikost`, `model`, and the same
    `event_id` as the browser Pixel event on `/hvala` (deduplication). Sent for every sign-up (owner's decision,
    7.12.2026); the privacy policy says so.
 

@@ -2,11 +2,13 @@
  * Size quiz logic, shared by the page (src/components/Quiz.tsx) and the Pages Function (functions/api/waitlist.ts),
  * so the recommended size and the Omnisend tags are computed the same way on both sides.
  */
-import { config, type Lang, type SizeId } from './config.ts'
+import { config, type Lang, type ModelId, type SizeId } from './config.ts'
 
 export type Age = 'puppy' | 'adult' | 'senior'
-export type Sleep = 'stretched' | 'curled' | 'both'
+export type Sleep = 'stretched' | 'curled' | 'leans' | 'both'
 export type Joints = 'yes' | 'no' | 'unsure'
+export type Urine = 'yes' | 'sometimes' | 'no'
+export type Budget = 'to100' | '100-150' | '150-200' | '200plus'
 
 export interface QuizAnswers {
   dogName: string
@@ -15,6 +17,8 @@ export interface QuizAnswers {
   age: Age
   sleep: Sleep
   joints: Joints
+  urine: Urine
+  budget: Budget
 }
 
 export interface QuizResult {
@@ -22,13 +26,15 @@ export interface QuizResult {
   size: SizeId | null
   /** True when the size was raised by one because the dog sleeps stretched out near the upper limit. */
   upsized: boolean
-  /** Recommend the U-shaped bolster as well (senior dog or joint issues). */
-  bolster: boolean
+  /** Recommended model: "bolster" (Z robom) for a dog that sleeps curled up, likes to lean or is a senior. */
+  model: ModelId
 }
 
 export const ages: Age[] = ['puppy', 'adult', 'senior']
-export const sleeps: Sleep[] = ['stretched', 'curled', 'both']
+export const sleeps: Sleep[] = ['stretched', 'curled', 'leans', 'both']
 export const jointsOptions: Joints[] = ['yes', 'no', 'unsure']
+export const urineOptions: Urine[] = ['yes', 'sometimes', 'no']
+export const budgets: Budget[] = ['to100', '100-150', '150-200', '200plus']
 
 const order: SizeId[] = ['M', 'L', 'XL']
 
@@ -38,9 +44,14 @@ export function sizeForWeight(kg: number): SizeId {
   return fit!.id
 }
 
-export function recommend(a: Pick<QuizAnswers, 'weightKg' | 'age' | 'sleep' | 'joints'>): QuizResult {
-  const bolster = a.age === 'senior' || a.joints === 'yes'
-  if (a.weightKg < config.quiz.smallDogKg) return { size: null, upsized: false, bolster }
+/** "Z robom" if the dog sleeps curled up, likes to lean against something or is a senior, otherwise "Ravna". */
+export function modelFor(a: Pick<QuizAnswers, 'age' | 'sleep'>): ModelId {
+  return a.sleep === 'curled' || a.sleep === 'leans' || a.age === 'senior' ? 'bolster' : 'flat'
+}
+
+export function recommend(a: Pick<QuizAnswers, 'weightKg' | 'age' | 'sleep'>): QuizResult {
+  const model = modelFor(a)
+  if (a.weightKg < config.quiz.smallDogKg) return { size: null, upsized: false, model }
 
   let size = sizeForWeight(a.weightKg)
   let upsized = false
@@ -52,7 +63,7 @@ export function recommend(a: Pick<QuizAnswers, 'weightKg' | 'age' | 'sleep' | 'j
       upsized = true
     }
   }
-  return { size, upsized, bolster }
+  return { size, upsized, model }
 }
 
 /** ASCII-only slug for tags: "Mešanec" -> "mesanec". */
@@ -86,10 +97,12 @@ export function waitlistTags(input: {
       `velikost-${r.size ?? 'premajhen'}`,
       `teza-${band(a.weightKg)}`,
       `starost-${{ puppy: 'mladicek', adult: 'odrasel', senior: 'starejsi' }[a.age]}`,
-      `spanje-${{ stretched: 'stegnjen', curled: 'zvit', both: 'oboje' }[a.sleep]}`,
+      `spanje-${{ stretched: 'stegnjen', curled: 'zvit', leans: 'naslonjen', both: 'razlicno' }[a.sleep]}`,
       `sklepi-${{ yes: 'da', no: 'ne', unsure: 'ne-vem' }[a.joints]}`,
+      `urin-${{ yes: 'da', sometimes: 'obcasno', no: 'ne' }[a.urine]}`,
+      `budget-${{ to100: 'do-100', '100-150': '100-150', '150-200': '150-200', '200plus': '200-plus' }[a.budget]}`,
+      `model-${r.model === 'bolster' ? 'z-robom' : 'ravna'}`,
     )
-    if (r.bolster) tags.push('u-rob-priporocen')
   } else {
     tags.push('kviz-ni-izpolnjen')
   }
@@ -103,8 +116,11 @@ export function parseAnswers(raw: Record<string, unknown>): QuizAnswers | undefi
   const age = raw.age as Age
   const sleep = raw.sleep as Sleep
   const joints = raw.joints as Joints
+  const urine = raw.urine as Urine
+  const budget = raw.budget as Budget
   if (!Number.isFinite(weightKg) || weightKg < config.quiz.minKg || weightKg > config.quiz.maxKg) return undefined
   if (!ages.includes(age) || !sleeps.includes(sleep) || !jointsOptions.includes(joints)) return undefined
+  if (!urineOptions.includes(urine) || !budgets.includes(budget)) return undefined
   const text = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 80) : '')
-  return { dogName: text(raw.dogName), breed: text(raw.breed), weightKg: Math.round(weightKg), age, sleep, joints }
+  return { dogName: text(raw.dogName), breed: text(raw.breed), weightKg: Math.round(weightKg), age, sleep, joints, urine, budget }
 }

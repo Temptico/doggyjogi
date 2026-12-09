@@ -101,8 +101,10 @@ async function toOmnisend(s: Signup, env: Env): Promise<boolean> {
       dog_age: a.age,
       dog_sleep: a.sleep,
       dog_joints: a.joints,
+      dog_urine: a.urine,
+      budget: a.budget,
       recommended_size: s.result.size ?? 'none',
-      recommended_bolster: s.result.bolster,
+      recommended_model: s.result.model,
     })
   }
   for (const k of UTM_KEYS) if (s.utm[k]) customProperties[k] = s.utm[k].slice(0, 200)
@@ -141,7 +143,7 @@ async function toSheets(s: Signup, env: Env): Promise<boolean> {
       name: s.name,
       lang: s.lang,
       size: s.result?.size ?? '',
-      bolster: s.result?.bolster ?? '',
+      model: s.result?.model ?? '',
       ...(s.answers ?? {}),
       ...s.utm,
       tags: s.tags.join(', '),
@@ -185,7 +187,7 @@ async function toMeta(s: Signup, request: Request, env: Env): Promise<void> {
           fbp,
           fbc,
         },
-        custom_data: { content_name: `DoggyJogi ${size}`, velikost: size },
+        custom_data: { content_name: `DoggyJogi ${size}`, velikost: size, model: s.result?.model ?? 'none' },
       },
     ],
   }

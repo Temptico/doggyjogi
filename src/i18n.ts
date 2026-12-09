@@ -76,15 +76,22 @@ const sl = {
         text: 'Spodnja stran zunanje prevleke je iz trpežnega protizdrsnega materiala, da postelja ne drsi po ploščicah ali parketu.',
       },
       {
-        title: 'Ločen U-rob',
-        text: 'Rob na treh straneh za naslon glave, ki ga kupiš kot dodatek. Vzmetnica se položi na dno roba, zato ne zdrsne iz njega.',
+        title: 'Dva modela, ista vzmetnica',
+        text: 'Ravna je brez roba, da pes lahko leže z vseh strani in se stegne. Z robom ima rob vgrajen v snemljivo prevleko, da se pes lahko nasloni ali položi glavo nanj.',
       },
     ],
   },
+  models: {
+    flat: { name: 'Ravna', text: 'Brez roba. Pes lahko leže z vseh strani in se stegne čez vso površino.' },
+    bolster: {
+      name: 'Z robom',
+      text: 'Rob je vgrajen v snemljivo prevleko. Za pse, ki spijo zviti, se radi naslonijo, in za starejše pse.',
+    },
+  },
   quiz: {
     eyebrow: 'Kviz',
-    title: 'Katera velikost je prava za tvojega psa?',
-    lead: 'Šest kratkih vprašanj. Na koncu dobiš priporočeno velikost in rezerviraš svoje mesto.',
+    title: 'Katera postelja je prava za tvojega psa?',
+    lead: 'Osem kratkih vprašanj. Na koncu dobiš priporočeno velikost in model ter rezerviraš svoje mesto.',
     progress: 'Korak {step} od {total}',
     back: 'Nazaj',
     next: 'Naprej',
@@ -141,22 +148,35 @@ const sl = {
     },
     sleep: {
       label: 'Kako najraje spi?',
-      options: { stretched: 'Stegnjen', curled: 'Zvit v klobčič', both: 'Oboje' },
+      options: {
+        stretched: 'Stegnjen',
+        curled: 'Zvit v klobčič',
+        leans: 'Rad se nasloni ali položi glavo na rob',
+        both: 'Različno',
+      },
     },
     joints: {
       label: 'Ima težave s sklepi ali gibanjem?',
       options: { yes: 'Da', no: 'Ne', unsure: 'Ne vem' },
     },
+    urine: {
+      label: 'Ali psu kdaj uhaja urin?',
+      options: { yes: 'Da', sometimes: 'Včasih', no: 'Ne' },
+    },
+    budget: {
+      label: 'Koliko bi bil pripravljen odšteti za posteljo?',
+      options: { to100: 'do 100 €', '100-150': '100-150 €', '150-200': '150-200 €', '200plus': '200+ €' },
+    },
     result: {
       eyebrow: 'Tvoj rezultat',
-      titleNamed: 'Idealna postelja za {name} je velikost {size}',
-      title: 'Idealna postelja za tvojega psa je velikost {size}',
+      titleNamed: '{name}: priporočamo model {model}, velikost {size}',
+      title: 'Za tvojega psa priporočamo model {model}, velikost {size}',
       facts: '{length} x {width} cm, za pse {weight}.',
       reasonWeight: 'Pri {kg} kg je to velikost, ki jo predvidevamo za to težo.',
       reasonUpsized:
         'Pri {kg} kg je blizu zgornje meje manjše velikosti, in ker rad spi stegnjen, priporočamo eno številko večjo, da ima dovolj prostora.',
-      bolster:
-        'Ker je starejši ali ima težave z gibanjem, priporočamo tudi ločen U-rob: daje oporo za glavo in rob, ob katerega se lahko nasloni.',
+      reasonBolster: 'Model Z robom je za pse, ki spijo zviti, se radi naslonijo ali so starejši: rob jim da oporo za glavo in hrbet.',
+      reasonFlat: 'Model Ravna je za pse, ki se radi stegnejo: brez roba imajo vso površino za ležanje.',
       smallTitle: 'Za manjše pse postelje še pripravljamo.',
       smallText:
         'Pri {kg} kg je tvoj pes manjši od naše najmanjše velikosti M (od 15 kg). Prijavi se vseeno: ko bo na voljo manjša velikost, izveš prvi.',
@@ -167,19 +187,17 @@ const sl = {
     },
   },
   sizes: {
-    title: 'Velikosti in cene',
-    lead: 'Trdota pene je prilagojena velikosti, zato večja postelja daje večjemu psu enako oporo.',
+    title: 'Velikosti in modela',
+    lead: 'Trdota pene je prilagojena velikosti, zato večja postelja daje večjemu psu enako oporo. Vsaka velikost je na voljo v obeh modelih.',
     caption: 'Velikosti postelje DoggyJogi',
     colSize: 'Velikost',
-    colDims: 'Mere',
+    colDims: 'Ležalna površina',
     colWeight: 'Teža psa',
-    colPrice: 'Cena',
-    from: 'od {price}',
     weightRange: '{min}-{max} kg',
     weightOpen: '{min}+ kg',
-    bolsterTitle: 'Ločen U-rob (dodatek)',
-    bolsterText: 'Naslon na treh straneh, za vse tri velikosti.',
-    note: 'Končne cene objavimo pred lansiranjem. Prvih {count} na čakalni listi dobi {percent} % popusta.',
+    dimsNote: 'Mere pomenijo ležalno površino. Pri modelu Z robom je postelja zunaj večja za rob.',
+    price: 'Cena bo objavljena ob lansiranju. Prijavljeni na čakalno listo jo izvedo prvi.',
+    note: 'Prvih {count} na čakalni listi dobi {percent} % popusta.',
   },
   how: {
     title: 'Kako deluje',
@@ -194,11 +212,19 @@ const sl = {
     items: [
       {
         q: 'Kako se postelja pere?',
-        a: 'Zunanjo prevleko snameš in opereš v pralnem stroju na {temp} °C. Notranja vodoodporna prevleka ostane na peni in jo varuje pred tekočino.',
+        a: 'Zunanjo prevleko snameš in opereš v pralnem stroju na {temp} °C. Notranja vodoodporna prevleka ostane na peni in jo varuje pred tekočino. Pri obeh modelih je zunanja prevleka snemljiva, pri modelu Z robom skupaj z robom.',
       },
       {
         q: 'Kako izberem pravo velikost?',
         a: 'Najlažje s kvizom na tej strani. Vodilo: do 25 kg velikost M, od 25 do 40 kg velikost L, nad 40 kg velikost XL. Če pes rad spi stegnjen in je blizu zgornje meje, izberi eno večjo.',
+      },
+      {
+        q: 'Kakšna je razlika med modeloma Ravna in Z robom?',
+        a: 'Oba imata isto vzmetnico iz dveh plasti pene. Ravna je brez roba, primerna za pse, ki spijo stegnjeni. Z robom ima rob vgrajen v snemljivo prevleko, primerna za pse, ki spijo zviti, se radi naslonijo, in za starejše pse.',
+      },
+      {
+        q: 'Koliko bo stala postelja?',
+        a: 'Cena bo objavljena ob lansiranju. Prijavljeni na čakalno listo jo izvedo prvi, prvih {count} pa dobi {percent} % popusta.',
       },
       {
         q: 'Kdaj bo DoggyJogi na voljo?',
@@ -210,7 +236,7 @@ const sl = {
       },
       {
         q: 'Ali lahko velikost pozneje zamenjam?',
-        a: 'Prijava na čakalno listo ni naročilo in te ne zavezuje k nakupu, zato lahko ob naročilu izbereš katerokoli velikost. Pogoje menjave po nakupu objavimo ob lansiranju.',
+        a: 'Prijava na čakalno listo ni naročilo in te ne zavezuje k nakupu, zato lahko ob naročilu izbereš katerokoli velikost in model. Pogoje menjave po nakupu objavimo ob lansiranju.',
       },
     ],
   },
@@ -276,14 +302,14 @@ const sl = {
       {
         h: 'Katere podatke zbiramo',
         p: [
-          'Ob prijavi na čakalno listo: e-naslov (obvezno), tvoje ime (neobvezno) in odgovore iz kviza (ime, pasma, teža in starost psa, način spanja, težave z gibanjem ter priporočena velikost).',
+          'Ob prijavi na čakalno listo: e-naslov (obvezno), tvoje ime (neobvezno) in odgovore iz kviza (ime, pasma, teža in starost psa, način spanja, težave z gibanjem, uhajanje urina, okvirni znesek, ki bi ga namenil za posteljo, ter priporočena velikost in model).',
           'Poleg tega: jezik strani, oznake UTM iz povezave, prek katere si prišel na stran, čas prijave, IP-naslov in podatke o brskalniku. IP-naslov uporabimo za zaščito pred zlorabami in kot dokaz privolitve.',
         ],
       },
       {
         h: 'Zakaj jih zbiramo',
         p: [
-          'Da te obvestimo o lansiranju in popustu za prve prijavljene, in da ocenimo povpraševanje po posameznih velikostih, preden naročimo zalogo.',
+          'Da te obvestimo o lansiranju in popustu za prve prijavljene, in da ocenimo povpraševanje po posameznih velikostih in modelih, preden naročimo zalogo.',
           'Pravna podlaga je tvoja privolitev (člen 6(1)(a) GDPR), ki jo daš s kljukico v obrazcu. Privolitev lahko kadarkoli prekličeš s povezavo za odjavo v vsakem sporočilu ali s sporočilom na {email}.',
         ],
       },
@@ -293,7 +319,7 @@ const sl = {
           'Omnisend (UAB Omnisend, Litva): hramba kontaktov in pošiljanje e-pošte.',
           'Cloudflare (Cloudflare, Inc.): gostovanje strani in obdelava prijave.',
           'Google (Google Ireland Limited): rezervna hramba prijav v Google Preglednicah, če Omnisend ni dosegljiv.',
-          'Meta (Meta Platforms Ireland Limited): ob vsaki prijavi Meti prek Conversions API pošljemo zgoščen (hashiran) e-naslov, IP-naslov, podatke o brskalniku in priporočeno velikost, da izmerimo, kateri oglasi pripeljejo prijave. [PRAVNA PODLAGA ZA CONVERSIONS API]',
+          'Meta (Meta Platforms Ireland Limited): ob vsaki prijavi Meti prek Conversions API pošljemo zgoščen (hashiran) e-naslov, IP-naslov, podatke o brskalniku ter priporočeno velikost in model, da izmerimo, kateri oglasi pripeljejo prijave. [PRAVNA PODLAGA ZA CONVERSIONS API]',
           'Podatkov ne prodajamo.',
         ],
       },
@@ -385,15 +411,22 @@ const hr: Dict = {
         text: 'Donja strana vanjske navlake je od izdržljivog protukliznog materijala, da krevet ne klizi po pločicama ili parketu.',
       },
       {
-        title: 'Zasebni U-rub',
-        text: 'Rub s tri strane za naslon glave, koji kupuješ kao dodatak. Madrac se polaže na dno ruba, pa ne isklizne iz njega.',
+        title: 'Dva modela, isti madrac',
+        text: 'Ravni je bez ruba, da pas može leći sa svih strana i ispružiti se. S rubom ima rub ugrađen u skidivu navlaku, da se pas može nasloniti ili položiti glavu na njega.',
       },
     ],
   },
+  models: {
+    flat: { name: 'Ravni', text: 'Bez ruba. Pas može leći sa svih strana i ispružiti se preko cijele površine.' },
+    bolster: {
+      name: 'S rubom',
+      text: 'Rub je ugrađen u skidivu navlaku. Za pse koji spavaju sklupčani, vole se nasloniti, i za starije pse.',
+    },
+  },
   quiz: {
     eyebrow: 'Kviz',
-    title: 'Koja je veličina prava za tvog psa?',
-    lead: 'Šest kratkih pitanja. Na kraju dobivaš preporučenu veličinu i rezerviraš svoje mjesto.',
+    title: 'Koji je krevet pravi za tvog psa?',
+    lead: 'Osam kratkih pitanja. Na kraju dobivaš preporučenu veličinu i model te rezerviraš svoje mjesto.',
     progress: 'Korak {step} od {total}',
     back: 'Natrag',
     next: 'Dalje',
@@ -450,22 +483,35 @@ const hr: Dict = {
     },
     sleep: {
       label: 'Kako najradije spava?',
-      options: { stretched: 'Ispružen', curled: 'Sklupčan', both: 'Oboje' },
+      options: {
+        stretched: 'Ispružen',
+        curled: 'Sklupčan',
+        leans: 'Voli se nasloniti ili položiti glavu na rub',
+        both: 'Različito',
+      },
     },
     joints: {
       label: 'Ima li problema sa zglobovima ili kretanjem?',
       options: { yes: 'Da', no: 'Ne', unsure: 'Ne znam' },
     },
+    urine: {
+      label: 'Curi li psu ponekad urin?',
+      options: { yes: 'Da', sometimes: 'Ponekad', no: 'Ne' },
+    },
+    budget: {
+      label: 'Koliko bi bio spreman izdvojiti za krevet?',
+      options: { to100: 'do 100 €', '100-150': '100-150 €', '150-200': '150-200 €', '200plus': '200+ €' },
+    },
     result: {
       eyebrow: 'Tvoj rezultat',
-      titleNamed: 'Idealan krevet za {name} je veličina {size}',
-      title: 'Idealan krevet za tvog psa je veličina {size}',
+      titleNamed: '{name}: preporučujemo model {model}, veličina {size}',
+      title: 'Za tvog psa preporučujemo model {model}, veličina {size}',
       facts: '{length} x {width} cm, za pse {weight}.',
       reasonWeight: 'Za {kg} kg to je veličina predviđena za tu težinu.',
       reasonUpsized:
         'Sa {kg} kg blizu je gornje granice manje veličine, a budući da voli spavati ispružen, preporučujemo broj veću, da ima dovoljno prostora.',
-      bolster:
-        'Budući da je stariji ili ima problema s kretanjem, preporučujemo i zasebni U-rub: daje oslonac za glavu i rub na koji se može nasloniti.',
+      reasonBolster: 'Model S rubom je za pse koji spavaju sklupčani, vole se nasloniti ili su stariji: rub im daje oslonac za glavu i leđa.',
+      reasonFlat: 'Model Ravni je za pse koji se vole ispružiti: bez ruba imaju cijelu površinu za ležanje.',
       smallTitle: 'Krevete za manje pse još pripremamo.',
       smallText:
         'Sa {kg} kg tvoj je pas manji od naše najmanje veličine M (od 15 kg). Ipak se prijavi: kad bude dostupna manja veličina, saznaješ prvi.',
@@ -476,19 +522,17 @@ const hr: Dict = {
     },
   },
   sizes: {
-    title: 'Veličine i cijene',
-    lead: 'Tvrdoća pjene prilagođena je veličini, pa veći krevet daje većem psu jednak oslonac.',
+    title: 'Veličine i modeli',
+    lead: 'Tvrdoća pjene prilagođena je veličini, pa veći krevet daje većem psu jednak oslonac. Svaka veličina dostupna je u oba modela.',
     caption: 'Veličine kreveta DoggyJogi',
     colSize: 'Veličina',
-    colDims: 'Dimenzije',
+    colDims: 'Površina za ležanje',
     colWeight: 'Težina psa',
-    colPrice: 'Cijena',
-    from: 'od {price}',
     weightRange: '{min}-{max} kg',
     weightOpen: '{min}+ kg',
-    bolsterTitle: 'Zasebni U-rub (dodatak)',
-    bolsterText: 'Naslon s tri strane, za sve tri veličine.',
-    note: 'Konačne cijene objavljujemo prije lansiranja. Prvih {count} na listi čekanja dobiva {percent} % popusta.',
+    dimsNote: 'Dimenzije označavaju površinu za ležanje. Model S rubom izvana je veći za rub.',
+    price: 'Cijena će biti objavljena pri lansiranju. Prijavljeni na listu čekanja saznaju je prvi.',
+    note: 'Prvih {count} na listi čekanja dobiva {percent} % popusta.',
   },
   how: {
     title: 'Kako funkcionira',
@@ -503,11 +547,19 @@ const hr: Dict = {
     items: [
       {
         q: 'Kako se krevet pere?',
-        a: 'Vanjsku navlaku skineš i opereš u perilici na {temp} °C. Unutarnja vodootporna navlaka ostaje na pjeni i štiti je od tekućine.',
+        a: 'Vanjsku navlaku skineš i opereš u perilici na {temp} °C. Unutarnja vodootporna navlaka ostaje na pjeni i štiti je od tekućine. Kod oba modela vanjska navlaka se skida, kod modela S rubom zajedno s rubom.',
       },
       {
         q: 'Kako odabrati pravu veličinu?',
         a: 'Najlakše kvizom na ovoj stranici. Smjernica: do 25 kg veličina M, od 25 do 40 kg veličina L, iznad 40 kg veličina XL. Ako pas voli spavati ispružen i blizu je gornje granice, odaberi broj veću.',
+      },
+      {
+        q: 'Koja je razlika između modela Ravni i S rubom?',
+        a: 'Oba imaju isti madrac od dva sloja pjene. Ravni je bez ruba, za pse koji spavaju ispruženi. S rubom ima rub ugrađen u skidivu navlaku, za pse koji spavaju sklupčani, vole se nasloniti, i za starije pse.',
+      },
+      {
+        q: 'Koliko će krevet koštati?',
+        a: 'Cijena će biti objavljena pri lansiranju. Prijavljeni na listu čekanja saznaju je prvi, a prvih {count} dobiva {percent} % popusta.',
       },
       {
         q: 'Kada će DoggyJogi biti dostupan?',
@@ -519,7 +571,7 @@ const hr: Dict = {
       },
       {
         q: 'Mogu li kasnije zamijeniti veličinu?',
-        a: 'Prijava na listu čekanja nije narudžba i ne obvezuje te na kupnju, pa pri narudžbi možeš odabrati bilo koju veličinu. Uvjete zamjene nakon kupnje objavljujemo pri lansiranju.',
+        a: 'Prijava na listu čekanja nije narudžba i ne obvezuje te na kupnju, pa pri narudžbi možeš odabrati bilo koju veličinu i model. Uvjete zamjene nakon kupnje objavljujemo pri lansiranju.',
       },
     ],
   },
@@ -585,14 +637,14 @@ const hr: Dict = {
       {
         h: 'Koje podatke prikupljamo',
         p: [
-          'Pri prijavi na listu čekanja: e-mail adresu (obavezno), tvoje ime (neobavezno) i odgovore iz kviza (ime, pasmina, težina i dob psa, način spavanja, problemi s kretanjem te preporučena veličina).',
+          'Pri prijavi na listu čekanja: e-mail adresu (obavezno), tvoje ime (neobavezno) i odgovore iz kviza (ime, pasmina, težina i dob psa, način spavanja, problemi s kretanjem, curenje urina, okvirni iznos koji bi izdvojio za krevet te preporučena veličina i model).',
           'Osim toga: jezik stranice, UTM oznake iz poveznice preko koje si došao na stranicu, vrijeme prijave, IP adresu i podatke o pregledniku. IP adresu koristimo za zaštitu od zlouporabe i kao dokaz privole.',
         ],
       },
       {
         h: 'Zašto ih prikupljamo',
         p: [
-          'Da te obavijestimo o lansiranju i popustu za prve prijavljene te da procijenimo potražnju za pojedinim veličinama prije narudžbe zaliha.',
+          'Da te obavijestimo o lansiranju i popustu za prve prijavljene te da procijenimo potražnju za pojedinim veličinama i modelima prije narudžbe zaliha.',
           'Pravna osnova je tvoja privola (članak 6. stavak 1. točka (a) GDPR-a), koju daješ kvačicom u obrascu. Privolu možeš bilo kada povući poveznicom za odjavu u svakoj poruci ili porukom na {email}.',
         ],
       },
@@ -602,7 +654,7 @@ const hr: Dict = {
           'Omnisend (UAB Omnisend, Litva): pohrana kontakata i slanje e-pošte.',
           'Cloudflare (Cloudflare, Inc.): hosting stranice i obrada prijave.',
           'Google (Google Ireland Limited): pričuvna pohrana prijava u Google tablicama ako Omnisend nije dostupan.',
-          'Meta (Meta Platforms Ireland Limited): pri svakoj prijavi Meti putem Conversions API-ja šaljemo sažetu (hashiranu) e-mail adresu, IP adresu, podatke o pregledniku i preporučenu veličinu, kako bismo izmjerili koji oglasi dovode prijave. [PRAVNA PODLAGA ZA CONVERSIONS API]',
+          'Meta (Meta Platforms Ireland Limited): pri svakoj prijavi Meti putem Conversions API-ja šaljemo sažetu (hashiranu) e-mail adresu, IP adresu, podatke o pregledniku te preporučenu veličinu i model, kako bismo izmjerili koji oglasi dovode prijave. [PRAVNA PODLAGA ZA CONVERSIONS API]',
           'Podatke ne prodajemo.',
         ],
       },

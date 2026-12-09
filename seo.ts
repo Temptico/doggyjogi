@@ -5,7 +5,7 @@
  */
 import { execFileSync } from 'node:child_process'
 import type { HtmlTagDescriptor } from 'vite'
-import { config, euro, isPlaceholder, langs, type Lang } from './src/config.ts'
+import { config, isPlaceholder, langs, type Lang } from './src/config.ts'
 import { dict, fill } from './src/i18n.ts'
 import { counterpart, routes, type Route } from './src/routes.ts'
 
@@ -174,7 +174,7 @@ export function llmsTxt(): string {
   const sizes = p.sizes
     .map((s) => {
       const kg = s.maxKg === null ? `${s.minKg}+ kg` : `${s.minKg}-${s.maxKg} kg`
-      return `- ${s.id}: ${s.length} x ${s.width} cm, za pse ${kg}, od ${euro(s.priceFrom, 'sl')}`
+      return `- ${s.id}: ležalna površina ${s.length} x ${s.width} cm, za pse ${kg}`
     })
     .join('\n')
   return `# ${config.siteName}
@@ -189,7 +189,8 @@ Postelja še ni v prodaji: lansiranje je načrtovano za ${p.launch.sl}. Na stran
 - Memory pena zgoraj, nosilna visokoelastična pena spodaj.
 - Notranja vodoodporna prevleka v celoti obda peno.
 - Snemljiva zunanja prevleka: zgoraj velur, spodaj protizdrsno dno, pranje na ${p.washTemp} °C.
-- Ločen U-rob na treh straneh kot dodatek, od ${euro(p.bolster.priceFrom, 'sl')}.
+- Dva modela z isto vzmetnico: ${t.models.flat.name} (brez roba) in ${t.models.bolster.name} (rob vgrajen v snemljivo prevleko).
+- ${t.sizes.price}
 - Dostava vakumirano in zvito iz skladišča v EU.
 
 ## Velikosti
