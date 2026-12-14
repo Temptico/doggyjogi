@@ -10,7 +10,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
     <>
       <a
         href="#content"
-        className="sr-only z-50 rounded-full bg-ink px-4 py-3 text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-full bg-plum px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         {dict[route.lang].nav.skip}
       </a>

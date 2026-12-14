@@ -87,24 +87,35 @@ export const config = {
     api: '/api/waitlist',
   },
 
-  /** Brand colors, injected as CSS variables by seo.ts. */
+  /**
+   * Brand colors, injected as --dj-* CSS variables by seo.ts and exposed as Tailwind tokens in src/index.css
+   * (bg-plum, text-charcoal, ...). Components use the tokens only, never hex values.
+   * Contrast (WCAG): charcoal on ivory 14:1, plum on ivory 11.9:1, white on plum 13.2:1, plum on butter 9.4:1,
+   * muted on ivory 5.1:1 and on white 5.6:1, error on white 7.4:1. Butter is never text on ivory or white (1.3:1).
+   */
   theme: {
-    themeColor: '#22262E',
-    ink: '#22262E',
-    bg: '#F5F5F2',
-    surface: '#FFFFFF',
-    muted: '#555A63',
-    line: '#DEDDD6',
-    /** Amber accent: button and highlight backgrounds (ink text on it: 7:1). */
-    accent: '#E8A13A',
-    accentHover: '#D98F26',
-    accentSoft: '#FBEBD2',
-    /**
-     * Accent as text on the light background. #C47A12 reaches only 3.1:1 on #F5F5F2, so it is used for large
-     * text (24 px and up). Smaller accent text uses accentTextSmall (5:1).
-     */
-    accentText: '#C47A12',
-    accentTextSmall: '#94590A',
+    /** <meta name="theme-color">. */
+    themeColor: '#3D2942',
+    /** Deep Plum: brand color (logo, headings, primary buttons, footer, dark sections). */
+    plum: '#3D2942',
+    plumHover: '#2E1F32',
+    /** Light plum: borders, selected states, soft panels. */
+    plumSoft: '#E9E1EB',
+    /** Warm Butter: accent only (badges, highlights, icons, secondary buttons). Never a large area. */
+    butter: '#F4D88A',
+    butterHover: '#EBC96A',
+    /** Soft Ivory: page and section background. */
+    ivory: '#F7F3ED',
+    /** Charcoal: body text. */
+    charcoal: '#262329',
+    /** White: cards, form fields, text on plum. */
+    white: '#FFFFFF',
+    /** Grey text for descriptions; also form field borders (3:1 or more against white and ivory). */
+    muted: '#6E6570',
+    /** Decorative lines and card borders. */
+    line: '#E9E1EB',
+    /** Error messages (kept red, never butter). */
+    error: '#A3261B',
   },
 
   measurement: {

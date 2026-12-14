@@ -50,21 +50,22 @@
   line-gap-override: 0%;
 }
 
-/* Colors come from config.theme, injected as --dj-* variables by seo.ts. */
+/* Colors come from config.theme, injected as --dj-* variables by seo.ts. Use only these tokens. */
 @theme {
   --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Fredoka Variable', 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
-  --color-ink: var(--dj-ink);
-  --color-bg: var(--dj-bg);
-  --color-surface: var(--dj-surface);
+  --color-plum: var(--dj-plum);
+  --color-plum-hover: var(--dj-plum-hover);
+  --color-plum-soft: var(--dj-plum-soft);
+  /* Butter: accent only. Never as text on ivory or white. */
+  --color-butter: var(--dj-butter);
+  --color-butter-hover: var(--dj-butter-hover);
+  --color-ivory: var(--dj-ivory);
+  --color-charcoal: var(--dj-charcoal);
+  --color-white: var(--dj-white);
   --color-muted: var(--dj-muted);
   --color-line: var(--dj-line);
-  --color-accent: var(--dj-accent);
-  --color-accent-hover: var(--dj-accent-hover);
-  --color-accent-soft: var(--dj-accent-soft);
-  /* Accent as text: large text only (3.1:1). accent-text-sm for anything smaller (5:1). */
-  --color-accent-text: var(--dj-accent-text);
-  --color-accent-text-sm: var(--dj-accent-text-small);
+  --color-error: var(--dj-error);
 }
 
 @layer base {
@@ -78,16 +79,18 @@
     }
   }
   body {
-    @apply bg-bg font-sans text-ink antialiased;
+    @apply bg-ivory font-sans text-charcoal antialiased;
+    /* Focus ring color; the on-plum utility switches it to butter on plum backgrounds. */
+    --dj-focus: var(--dj-plum);
   }
   h1,
   h2,
   h3 {
-    @apply font-display;
+    @apply font-display text-plum;
     text-wrap: balance;
   }
   :focus-visible {
-    outline: 3px solid var(--dj-ink);
+    outline: 3px solid var(--dj-focus);
     outline-offset: 2px;
   }
   /* Anchor targets stop below the sticky header. */
@@ -100,23 +103,34 @@
 @utility btn {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors;
 }
+/* Primary CTA: plum, white text. Disabled: same colors at lower opacity, no hover change. */
 @utility btn-primary {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-semibold text-ink transition-colors hover:bg-accent-hover;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-plum px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-plum-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-plum;
 }
+/* Secondary CTA: butter, plum text. */
 @utility btn-secondary {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-bg;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-butter px-6 py-3 text-base font-semibold text-plum transition-colors hover:bg-butter-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-butter;
 }
+/* Field border in muted grey: 5.6:1 against white, so the field edge is visible (WCAG 1.4.11). */
 @utility field {
-  @apply min-h-12 w-full rounded-xl border-2 border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted focus:border-ink;
+  @apply min-h-12 w-full rounded-xl border-2 border-muted bg-white px-4 py-3 text-base text-charcoal placeholder:text-muted focus:border-plum aria-invalid:border-error;
+}
+/* Inside a plum section: focus ring in butter so it stays visible. */
+@utility on-plum {
+  --dj-focus: var(--dj-butter);
+}
+/* A light card inside a plum section: focus ring back to plum. */
+@utility on-light {
+  --dj-focus: var(--dj-plum);
 }
 @utility container-page {
   @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
 }
 @utility eyebrow {
-  @apply text-sm font-semibold tracking-wide text-accent-text-sm uppercase;
+  @apply text-sm font-semibold tracking-wide text-plum uppercase;
 }
 
-/* Range slider: 44 px touch target, amber thumb. */
+/* Range slider: 44 px touch target, butter thumb with a plum ring. */
 input[type='range'].slider {
   appearance: none;
   height: 44px;
@@ -126,12 +140,12 @@ input[type='range'].slider {
 input[type='range'].slider::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 9999px;
-  background: var(--dj-line);
+  background: var(--dj-plum-soft);
 }
 input[type='range'].slider::-moz-range-track {
   height: 8px;
   border-radius: 9999px;
-  background: var(--dj-line);
+  background: var(--dj-plum-soft);
 }
 input[type='range'].slider::-webkit-slider-thumb {
   appearance: none;
@@ -139,15 +153,15 @@ input[type='range'].slider::-webkit-slider-thumb {
   width: 36px;
   height: 36px;
   border-radius: 9999px;
-  background: var(--dj-accent);
-  border: 3px solid var(--dj-ink);
+  background: var(--dj-butter);
+  border: 3px solid var(--dj-plum);
 }
 input[type='range'].slider::-moz-range-thumb {
   width: 30px;
   height: 30px;
   border-radius: 9999px;
-  background: var(--dj-accent);
-  border: 3px solid var(--dj-ink);
+  background: var(--dj-butter);
+  border: 3px solid var(--dj-plum);
 }
 
 /* Consent banner: hidden until public/consent.js adds "dj-consent-open" to <html> (no decision stored yet). */

@@ -8,11 +8,11 @@ export function Footer({ route }: { route: Route }) {
   const t = dict[route.lang]
   const email = config.contact.email
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer className="on-plum bg-plum text-white">
       <div className="container-page grid gap-8 py-10 sm:grid-cols-2">
         <div className="space-y-3">
-          <Logo />
-          <p className="text-sm text-muted">{fill(t.footer.brandOf, { company: config.company.legalName })}</p>
+          <Logo onPlum />
+          <p className="text-sm text-plum-soft">{fill(t.footer.brandOf, { company: config.company.legalName })}</p>
         </div>
         <div className="space-y-2 text-sm">
           <p>
@@ -36,7 +36,7 @@ export function Footer({ route }: { route: Route }) {
               </button>
             </li>
           </ul>
-          <LangSwitch route={route} />
+          <LangSwitch route={route} onPlum />
         </div>
       </div>
     </footer>

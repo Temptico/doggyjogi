@@ -14,7 +14,7 @@ export default function ThanksPage({ route }: PageProps) {
   return (
     <Layout route={route}>
       <section className="container-page max-w-2xl py-16 text-center">
-        <CircleCheck className="mx-auto mb-4 h-14 w-14 text-ink" aria-hidden="true" />
+        <CircleCheck className="mx-auto mb-4 h-14 w-14 text-plum" aria-hidden="true" />
         <h1 className="mb-4 text-4xl font-semibold">{t.title}</h1>
         <p className="mb-3 text-lg">{fill(t.text, { launch: p.launch[route.lang] })}</p>
         <p className="mb-3 text-lg font-semibold">

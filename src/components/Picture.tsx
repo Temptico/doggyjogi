@@ -26,7 +26,7 @@ export function Picture({
   if (!hasImage(`images/${name}.webp`)) {
     return (
       <div
-        className={`${aspect} flex flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-line bg-surface p-6 text-center text-sm text-muted ${className}`}
+        className={`${aspect} flex flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-line bg-white p-6 text-center text-sm text-muted ${className}`}
       >
         <ImageIcon className="h-8 w-8" aria-hidden="true" />
         <span>{placeholder}</span>

@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react'
 /** Native <details> accordion: works without JavaScript and is announced correctly by screen readers. */
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-line rounded-3xl border border-line bg-surface">
+    <div className="divide-y divide-line rounded-3xl border border-line bg-white">
       {items.map((item) => (
         <details key={item.q} className="group px-5 sm:px-6">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">

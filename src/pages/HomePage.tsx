@@ -35,7 +35,7 @@ export default function HomePage({ route }: PageProps) {
             {t.hero.cta}
           </a>
           <p className="mt-4 flex items-start gap-2 font-semibold">
-            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-accent-text-sm" aria-hidden="true" />
+            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-plum" aria-hidden="true" />
             {fill(t.hero.earlyBird, early)}
           </p>
         </div>
@@ -49,14 +49,14 @@ export default function HomePage({ route }: PageProps) {
       </section>
 
       {/* 2. Problem */}
-      <section aria-labelledby="problem" className="bg-surface py-14">
+      <section aria-labelledby="problem" className="bg-white py-14">
         <div className="container-page">
           <h2 id="problem" className="mb-8 text-3xl font-semibold">
             {t.problem.title}
           </h2>
           <ul className="grid gap-4 md:grid-cols-3">
             {t.problem.items.map((item) => (
-              <li key={item.title} className="rounded-3xl border border-line bg-bg p-6">
+              <li key={item.title} className="rounded-3xl border border-line bg-ivory p-6">
                 <h3 className="mb-2 text-xl font-semibold">{item.title}</h3>
                 <p className="leading-relaxed text-muted">{item.text}</p>
               </li>
@@ -76,9 +76,9 @@ export default function HomePage({ route }: PageProps) {
             {t.solution.items.map((item, i) => {
               const Icon = solutionIcons[i]
               return (
-                <li key={item.title} className="flex gap-4 rounded-3xl border border-line bg-surface p-6">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent">
-                    <Icon className="h-6 w-6 text-ink" aria-hidden="true" />
+                <li key={item.title} className="flex gap-4 rounded-3xl border border-line bg-white p-6">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-butter">
+                    <Icon className="h-6 w-6 text-plum" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="mb-1 text-xl font-semibold">{item.title}</h3>
@@ -92,14 +92,14 @@ export default function HomePage({ route }: PageProps) {
       </section>
 
       {/* 4. Quiz */}
-      <section id="kviz" aria-labelledby="kviz-title" className="bg-ink py-14 text-bg">
+      <section id="kviz" aria-labelledby="kviz-title" className="on-plum bg-plum py-14 text-white">
         <div className="container-page max-w-2xl">
-          <p className="mb-2 text-sm font-semibold tracking-wide text-accent uppercase">{t.quiz.eyebrow}</p>
-          <h2 id="kviz-title" className="mb-2 text-3xl font-semibold">
+          <p className="mb-2 text-sm font-semibold tracking-wide text-butter uppercase">{t.quiz.eyebrow}</p>
+          <h2 id="kviz-title" className="mb-2 text-3xl font-semibold text-white">
             {t.quiz.title}
           </h2>
-          <p className="mb-8 text-lg text-[#D9D9D2]">{t.quiz.lead}</p>
-          <div className="text-ink">
+          <p className="mb-8 text-lg text-plum-soft">{t.quiz.lead}</p>
+          <div className="text-charcoal">
             <Quiz lang={lang} onComplete={(answers, result) => setQuiz({ answers, result })} />
           </div>
           <noscript>
@@ -115,7 +115,7 @@ export default function HomePage({ route }: PageProps) {
             {t.sizes.title}
           </h2>
           <p className="mb-8 text-lg text-muted">{t.sizes.lead}</p>
-          <div className="overflow-x-auto rounded-3xl border border-line bg-surface">
+          <div className="overflow-x-auto rounded-3xl border border-line bg-white">
             <table className="w-full text-left">
               <caption className="sr-only">{t.sizes.caption}</caption>
               <thead className="border-b border-line text-sm text-muted">
@@ -149,13 +149,13 @@ export default function HomePage({ route }: PageProps) {
           <p className="mt-3 text-sm text-muted">{t.sizes.dimsNote}</p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {p.models.map((id) => (
-              <li key={id} className="rounded-3xl border border-line bg-surface p-5">
+              <li key={id} className="rounded-3xl border border-line bg-white p-5">
                 <h3 className="mb-1 text-xl font-semibold">{t.models[id].name}</h3>
                 <p className="leading-relaxed text-muted">{t.models[id].text}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-4 rounded-3xl border border-line bg-accent-soft p-5">
+          <div className="mt-4 rounded-3xl bg-plum-soft p-5">
             <p className="font-semibold">{t.sizes.price}</p>
             <p className="mt-1 text-sm">{fill(t.sizes.note, early)}</p>
           </div>
@@ -175,7 +175,7 @@ export default function HomePage({ route }: PageProps) {
       </section>
 
       {/* 6. How it works */}
-      <section aria-labelledby="kako" className="bg-surface py-14">
+      <section aria-labelledby="kako" className="bg-white py-14">
         <div className="container-page">
           <h2 id="kako" className="mb-8 text-3xl font-semibold">
             {t.how.title}
@@ -184,9 +184,9 @@ export default function HomePage({ route }: PageProps) {
             {t.how.steps.map((step, i) => {
               const Icon = howIcons[i]
               return (
-                <li key={step.title} className="rounded-3xl border border-line bg-bg p-6">
+                <li key={step.title} className="rounded-3xl border border-line bg-ivory p-6">
                   <div className="mb-3 flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-display font-semibold text-bg">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-plum font-display font-semibold text-white">
                       {i + 1}
                     </span>
                     <Icon className="h-6 w-6 text-muted" aria-hidden="true" />
@@ -211,14 +211,14 @@ export default function HomePage({ route }: PageProps) {
       </section>
 
       {/* 8. Final call to action */}
-      <section id="prijava" aria-labelledby="prijava-title" className="bg-accent-soft py-14">
+      <section id="prijava" aria-labelledby="prijava-title" className="bg-plum-soft py-14">
         <div className="container-page max-w-xl">
-          <PawPrint className="mb-3 h-8 w-8" aria-hidden="true" />
+          <PawPrint className="mb-3 h-8 w-8 text-plum" aria-hidden="true" />
           <h2 id="prijava-title" className="mb-2 text-3xl font-semibold">
             {t.final.title}
           </h2>
           <p className="mb-6 text-lg">{fill(t.final.text, early)}</p>
-          <div className="rounded-3xl border border-line bg-surface p-5 sm:p-8">
+          <div className="rounded-3xl border border-line bg-white p-5 sm:p-8">
             <WaitlistForm lang={lang} id="final-form" answers={quiz?.answers} result={quiz?.result} />
           </div>
         </div>

@@ -30,7 +30,7 @@ export function VideoFacade({ url, poster, title, lang }: { url: string; poster:
       >
         <Picture name={poster} alt="" placeholder={title} aspect="aspect-video" sizes="(min-width: 1024px) 960px, 100vw" />
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-ink shadow-xl transition-transform group-hover:scale-105">
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-butter text-plum shadow-xl transition-transform group-hover:scale-105">
             <Play className="ml-1 h-9 w-9" aria-hidden="true" />
           </span>
         </span>

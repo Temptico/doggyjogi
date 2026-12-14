@@ -121,7 +121,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
           {values.map((v) => (
             <label
               key={v}
-              className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 border-line bg-surface px-4 py-3 font-semibold has-checked:border-ink has-checked:bg-accent-soft"
+              className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 border-line bg-white px-4 py-3 font-semibold has-checked:border-plum has-checked:bg-plum-soft"
             >
               <input
                 type="radio"
@@ -129,7 +129,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
                 value={v}
                 checked={draft[key] === v}
                 onChange={() => set({ [key]: v } as Partial<Draft>)}
-                className="h-5 w-5 accent-[var(--dj-ink)]"
+                className="h-5 w-5 accent-plum"
               />
               {labels[v]}
             </label>
@@ -149,7 +149,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
         e.preventDefault()
         next()
       }}
-      className="rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-8"
+      className="on-light rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-8"
     >
       <div className="mb-6">
         <p className="mb-2 text-sm font-semibold text-muted">{progressText}</p>
@@ -159,9 +159,9 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
-          className="h-2.5 overflow-hidden rounded-full bg-line"
+          className="h-2.5 overflow-hidden rounded-full bg-plum-soft"
         >
-          <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${progress}%` }} />
+          <div className="h-full rounded-full bg-plum transition-[width]" style={{ width: `${progress}%` }} />
         </div>
       </div>
 
@@ -255,7 +255,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
       {step === 'budget' && choice('budget', budgets)}
 
       {pickError && (
-        <p id="quiz-pick-error" role="alert" className="mt-3 text-sm font-semibold text-[#A3261B]">
+        <p id="quiz-pick-error" role="alert" className="mt-3 text-sm font-semibold text-error">
           {t.pick}
         </p>
       )}
@@ -293,7 +293,7 @@ function QuizResultView({
   const name = answers.dogName
 
   return (
-    <div className="rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-8">
+    <div className="on-light rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-8">
       <p className="eyebrow mb-2">{t.eyebrow}</p>
       <div className="grid gap-6 sm:grid-cols-2 sm:items-start">
         <div>
@@ -306,7 +306,7 @@ function QuizResultView({
                 {fill(t.facts, { length: size.length, width: size.width, weight: weightLabel(size.id, lang) })}
               </p>
               <p>{fill(result.upsized ? t.reasonUpsized : t.reasonWeight, { kg: answers.weightKg })}</p>
-              <p className="rounded-2xl bg-accent-soft p-4">{result.model === 'bolster' ? t.reasonBolster : t.reasonFlat}</p>
+              <p className="rounded-2xl bg-plum-soft p-4">{result.model === 'bolster' ? t.reasonBolster : t.reasonFlat}</p>
             </div>
           ) : (
             <div className="space-y-3 leading-relaxed">
@@ -329,7 +329,7 @@ function QuizResultView({
         <WaitlistForm lang={lang} id="quiz-form" answers={answers} result={result} />
       </div>
 
-      <button type="button" onClick={onRestart} className="mt-4 inline-flex min-h-11 items-center text-sm underline underline-offset-2">
+      <button type="button" onClick={onRestart} className="mt-4 inline-flex min-h-11 items-center text-sm text-plum underline underline-offset-2">
         {t.restart}
       </button>
     </div>

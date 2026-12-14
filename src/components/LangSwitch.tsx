@@ -8,7 +8,7 @@ const label: Record<Lang, { short: string; name: string }> = {
 }
 
 /** SL / HR links to the same page in the other language. */
-export function LangSwitch({ route, className = '' }: { route: Route; className?: string }) {
+export function LangSwitch({ route, className = '', onPlum = false }: { route: Route; className?: string; onPlum?: boolean }) {
   return (
     <nav aria-label={dict[route.lang].nav.language} className={className}>
       <ul className="flex items-center gap-1">
@@ -22,7 +22,13 @@ export function LangSwitch({ route, className = '' }: { route: Route; className?
                 lang={l}
                 aria-current={current ? 'page' : undefined}
                 className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 text-sm font-semibold ${
-                  current ? 'bg-ink text-bg' : 'text-ink hover:bg-line'
+                  current
+                    ? onPlum
+                      ? 'bg-butter text-plum'
+                      : 'bg-plum text-white'
+                    : onPlum
+                      ? 'text-white hover:bg-plum-hover'
+                      : 'text-plum hover:bg-plum-soft'
                 }`}
               >
                 <span aria-hidden="true">{label[l].short}</span>

@@ -8,7 +8,7 @@ export function Header({ route }: { route: Route }) {
   const t = dict[route.lang]
   const home = config.links.home[route.lang]
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-line bg-ivory/95 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-3">
         <a href={home} aria-label={t.nav.home} className="inline-flex min-h-11 items-center">
           <Logo />

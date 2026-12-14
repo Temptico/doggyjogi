@@ -104,7 +104,7 @@ export function WaitlistForm({
           className="field"
         />
         {errors.email && (
-          <p id={`${id}-email-error`} className="mt-1.5 text-sm font-semibold text-[#A3261B]">
+          <p id={`${id}-email-error`} className="mt-1.5 text-sm font-semibold text-error">
             {errors.email}
           </p>
         )}
@@ -144,17 +144,17 @@ export function WaitlistForm({
             onChange={(e) => setConsent(e.currentTarget.checked)}
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={errors.consent ? `${id}-consent-error` : undefined}
-            className="mt-0.5 h-6 w-6 shrink-0 accent-[var(--dj-ink)]"
+            className="mt-0.5 h-6 w-6 shrink-0 accent-plum"
           />
           <label htmlFor={`${id}-consent`} className="text-sm leading-relaxed">
             {t.consent}{' '}
-            <a href={config.links.privacy[lang]} className="underline underline-offset-2">
+            <a href={config.links.privacy[lang]} className="text-plum underline underline-offset-2">
               {t.privacyLink}
             </a>
           </label>
         </div>
         {errors.consent && (
-          <p id={`${id}-consent-error`} className="mt-1.5 text-sm font-semibold text-[#A3261B]">
+          <p id={`${id}-consent-error`} className="mt-1.5 text-sm font-semibold text-error">
             {errors.consent}
           </p>
         )}
@@ -164,7 +164,7 @@ export function WaitlistForm({
         {status === 'sending' ? t.sending : t.submit}
       </button>
 
-      <p role="alert" className="text-sm font-semibold text-[#A3261B] empty:hidden">
+      <p role="alert" className="text-sm font-semibold text-error empty:hidden">
         {status === 'error' ? t.errors.server : status === 'rate' ? t.errors.rate : ''}
       </p>
     </form>

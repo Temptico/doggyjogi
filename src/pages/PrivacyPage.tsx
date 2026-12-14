@@ -16,7 +16,7 @@ export default function PrivacyPage({ route }: PageProps) {
       <article className="container-page max-w-3xl py-12">
         <h1 className="mb-2 text-4xl font-semibold">{t.title}</h1>
         <p className="mb-2 text-sm text-muted">{fill(t.updated, { date })}</p>
-        <p className="mb-8 rounded-2xl bg-accent-soft p-4 text-sm font-semibold">{t.draft}</p>
+        <p className="mb-8 rounded-2xl bg-butter p-4 text-sm font-semibold text-plum">{t.draft}</p>
         {t.sections.map((s) => (
           <section key={s.h} className="mb-8">
             <h2 className="mb-3 text-2xl font-semibold">{s.h}</h2>
