@@ -12,7 +12,7 @@ const { render, routes, pageModules } = await import(pathToFileURL(resolve(ssrDi
 const manifest = JSON.parse(readFileSync(resolve(dist, '.vite/manifest.json'), 'utf8'))
 
 // Preload the Latin files of both fonts (above the fold). Latin Extended is tiny after scripts/fonts.js.
-const fontPreloads = ['inter-latin-wght-normal.woff2', 'fredoka-latin-wght-normal.woff2']
+const fontPreloads = ['inter-latin-wght-normal.woff2', 'nunito-latin-wght-normal.woff2']
   .map((f) => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`)
   .join('')
 

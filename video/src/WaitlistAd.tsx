@@ -25,7 +25,7 @@ const Fade = ({ children }: { children: ReactNode }) => {
  * Replace the backgrounds with <Video>/<Img> from public/ once there are shots of the bed.
  */
 export const WaitlistAd = ({ hook, title, points, cta, url }: WaitlistAdProps) => (
-  <AbsoluteFill style={{ backgroundColor: PLUM, color: WHITE, fontFamily: 'Fredoka, Arial, sans-serif', padding: 90, justifyContent: 'center' }}>
+  <AbsoluteFill style={{ backgroundColor: PLUM, color: WHITE, fontFamily: 'Nunito, Arial, sans-serif', padding: 90, justifyContent: 'center' }}>
     <Sequence durationInFrames={75}>
       <AbsoluteFill style={{ justifyContent: 'center', padding: 90 }}>
         <Fade>

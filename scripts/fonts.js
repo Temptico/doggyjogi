@@ -1,4 +1,4 @@
-// Shrinks the self-hosted font files (Inter, Fredoka) in dist/fonts to the characters the site actually uses.
+// Shrinks the self-hosted font files (Inter, Nunito) in dist/fonts to the characters the site actually uses.
 // Runs after the prerender step: it scans every built HTML page, and for each @font-face in
 // src/index.css keeps only the characters inside that face's unicode-range (plus printable ASCII
 // and č š ž ć đ for every face, so anything typed into a form still renders in the web font). The weight axis stays

@@ -15,7 +15,7 @@ export interface Section {
 
 const sl = {
   meta: {
-    homeTitle: 'DoggyJogi - ortopedska postelja za večje in starejše pse',
+    homeTitle: 'DoggyJogi - ortopedska postelja za pse do 40 kg, v treh velikostih',
     homeDescription:
       'Memory pena, vodoodporna notranja prevleka in zunanja prevleka, ki se pere na 60 °C. Rezerviraj mesto na čakalni listi, prvih 100 dobi 10 % popusta ob lansiranju.',
     privacyTitle: 'Politika zasebnosti - DoggyJogi',
@@ -33,29 +33,29 @@ const sl = {
     home: 'DoggyJogi, domača stran',
   },
   hero: {
-    eyebrow: 'Ortopedska postelja za večje in starejše pse',
+    eyebrow: 'Ortopedska postelja za pse do 40 kg, v treh velikostih',
     title: 'Postelja, na kateri se tvoj pes res naspi.',
     subtitle:
       'Memory pena, ki razbremeni pritisk na sklepe. Vodoodporna notranja prevleka, da urin ne pride do pene. Zunanja prevleka, ki jo opereš na {temp} °C.',
     cta: 'Rezerviraj svoje mesto',
     earlyBird: 'Prvih {count} na čakalni listi dobi {percent} % popusta ob lansiranju.',
-    imageAlt: 'Velik pes spi na postelji DoggyJogi',
-    placeholder: 'Tu pride hero fotografija: velik pes na postelji DoggyJogi',
+    imageAlt: 'Pes spi na postelji DoggyJogi',
+    placeholder: 'Tu pride hero fotografija: pes na postelji DoggyJogi',
     animationAlt: 'Animacija: pes pride do postelje DoggyJogi z robom, stopi nanjo in se uleže.',
     play: 'Predvajaj animacijo',
     pause: 'Ustavi animacijo',
     replay: 'Ponovi animacijo',
   },
   problem: {
-    title: 'Zakaj večji psi slabo spijo',
+    title: 'Zakaj psi na tleh slabo spijo',
     items: [
       {
         title: 'Trda tla pritiskajo na komolce in kolke',
-        text: 'Velik pes na tleh ali na tanki blazini nosi vso težo na nekaj točkah. Zato se pogosto obrača in težko najde udoben položaj.',
+        text: 'Pes na tleh ali na tanki blazini nosi vso težo na nekaj točkah. Zato se pogosto obrača in težko najde udoben položaj.',
       },
       {
         title: 'Postelje, ki se po nekaj mesecih sploščijo',
-        text: 'Mehka polnila se pod težo večjega psa hitro sesedejo. Po nekaj mesecih pes spet leži skoraj na tleh.',
+        text: 'Mehka polnila se pod težo psa hitro sesedejo. Po nekaj mesecih pes spet leži skoraj na tleh.',
       },
       {
         title: 'Urin in vonj, ki se vpijeta v peno',
@@ -67,7 +67,7 @@ const sl = {
   bigWords: { solution: 'Opora', sizes: 'Prostor', final: 'Mir' },
   solution: {
     title: 'Kako je narejena postelja DoggyJogi',
-    lead: 'Štiri stvari, ki skupaj dajo posteljo za velikega psa.',
+    lead: 'Štiri stvari, ki skupaj dajo posteljo, ki drži obliko.',
     imageAlt: 'Postelja DoggyJogi z robom, razstavljena na plasti: protizdrsno dno, rob, nosilna pena, memory pena, vodoodporna notranja prevleka in zunanja prevleka.',
     items: [
       {
@@ -362,7 +362,7 @@ export type Dict = typeof sl
 
 const hr: Dict = {
   meta: {
-    homeTitle: 'DoggyJogi - ortopedski krevet za veće i starije pse',
+    homeTitle: 'DoggyJogi - ortopedski krevet za pse do 40 kg, u tri veličine',
     homeDescription:
       'Memory pjena, vodootporna unutarnja navlaka i vanjska navlaka koja se pere na 60 °C. Rezerviraj mjesto na listi čekanja, prvih 100 dobiva 10 % popusta pri lansiranju.',
     privacyTitle: 'Politika privatnosti - DoggyJogi',
@@ -380,29 +380,29 @@ const hr: Dict = {
     home: 'DoggyJogi, početna stranica',
   },
   hero: {
-    eyebrow: 'Ortopedski krevet za veće i starije pse',
+    eyebrow: 'Ortopedski krevet za pse do 40 kg, u tri veličine',
     title: 'Krevet na kojem se tvoj pas stvarno naspava.',
     subtitle:
       'Memory pjena koja rasterećuje pritisak na zglobove. Vodootporna unutarnja navlaka, da urin ne dođe do pjene. Vanjska navlaka koju pereš na {temp} °C.',
     cta: 'Rezerviraj svoje mjesto',
     earlyBird: 'Prvih {count} na listi čekanja dobiva {percent} % popusta pri lansiranju.',
-    imageAlt: 'Veliki pas spava na krevetu DoggyJogi',
-    placeholder: 'Ovdje dolazi hero fotografija: veliki pas na krevetu DoggyJogi',
+    imageAlt: 'Pas spava na krevetu DoggyJogi',
+    placeholder: 'Ovdje dolazi hero fotografija: pas na krevetu DoggyJogi',
     animationAlt: 'Animacija: pas dolazi do kreveta DoggyJogi s rubom, staje na njega i liježe.',
     play: 'Pokreni animaciju',
     pause: 'Zaustavi animaciju',
     replay: 'Ponovi animaciju',
   },
   problem: {
-    title: 'Zašto veći psi loše spavaju',
+    title: 'Zašto psi na podu loše spavaju',
     items: [
       {
         title: 'Tvrdi pod pritišće laktove i kukove',
-        text: 'Veliki pas na podu ili na tankom jastuku nosi svu težinu na nekoliko točaka. Zato se često okreće i teško nalazi udoban položaj.',
+        text: 'Pas na podu ili na tankom jastuku nosi svu težinu na nekoliko točaka. Zato se često okreće i teško nalazi udoban položaj.',
       },
       {
         title: 'Kreveti koji se nakon nekoliko mjeseci spljošte',
-        text: 'Mekana punjenja pod težinom većeg psa brzo se slegnu. Nakon nekoliko mjeseci pas opet leži gotovo na podu.',
+        text: 'Mekana punjenja pod težinom psa brzo se slegnu. Nakon nekoliko mjeseci pas opet leži gotovo na podu.',
       },
       {
         title: 'Urin i miris koji se upiju u pjenu',
@@ -413,7 +413,7 @@ const hr: Dict = {
   bigWords: { solution: 'Oslonac', sizes: 'Prostor', final: 'Mir' },
   solution: {
     title: 'Kako je napravljen krevet DoggyJogi',
-    lead: 'Četiri stvari koje zajedno čine krevet za velikog psa.',
+    lead: 'Četiri stvari koje zajedno čine krevet koji drži oblik.',
     imageAlt: 'Krevet DoggyJogi s rubom, rastavljen na slojeve: protuklizno dno, rub, nosiva pjena, memory pjena, vodootporna unutarnja navlaka i vanjska navlaka.',
     items: [
       {

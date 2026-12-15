@@ -5,7 +5,7 @@ One goal: collect as many waitlist sign-ups as possible and measure demand per s
 Slovenian at `/` (default), Croatian at `/hr`. Same stack and hosting as kodraapps.com.
 
 Stack: Vite 8, TypeScript, Tailwind CSS v4, React API compiled to Preact (`@preact/preset-vite`), lucide icons,
-self-hosted Fredoka (headings) and Inter (text). Static prerendered HTML on Cloudflare Pages, one Pages Function
+self-hosted Nunito (headings) and Inter (text). Static prerendered HTML on Cloudflare Pages, one Pages Function
 for the waitlist.
 
 ## Scripts
