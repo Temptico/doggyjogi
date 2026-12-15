@@ -67,6 +67,8 @@ for (const file of files) {
   if (readableExt.has(ext)) {
     const shown = ext === '.html' ? visible(text) : text
     if (/\bTODO\b/.test(shown)) errors.push(`${rel}: visible TODO`)
+    // Photo placeholder boxes (components/Picture) belong only in a preview build.
+    if (!isPreview && /Tu pride|Ovdje dolazi/.test(shown)) errors.push(`${rel}: photo placeholder text in a production build`)
     for (const m of shown.matchAll(PLACEHOLDER)) {
       if (!placeholders.has(m[0])) placeholders.set(m[0], new Set())
       placeholders.get(m[0]).add(rel)

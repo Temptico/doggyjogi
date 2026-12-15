@@ -103,7 +103,7 @@ const sl = {
     breeds: {
       col: 'Primeri pasem',
       M: 'jazbečar, bigl, francoski buldog',
-      L: 'koker španjel, border collie, stafordširski bulterier',
+      L: 'koker španjel, border koli, avstralski ovčar',
       XL: 'labradorec, zlati prinašalec, nemški ovčar, boksar',
     },
     gallery: {
@@ -540,7 +540,7 @@ const hr: Dict = {
     breeds: {
       col: 'Primjeri pasmina',
       M: 'jazavčar, beagle, francuski buldog',
-      L: 'koker španijel, border collie, stafordski bulterijer',
+      L: 'koker španijel, border koli, australski ovčar',
       XL: 'labrador, zlatni retriver, njemački ovčar, bokser',
     },
     gallery: {
