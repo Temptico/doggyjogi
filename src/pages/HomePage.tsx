@@ -8,7 +8,20 @@ import { Layout } from '../components/Layout'
 import { Picture } from '../components/Picture'
 import { Quiz } from '../components/Quiz'
 import { SizeVisual } from '../components/SizeVisual'
+import {
+  BadgesStrip,
+  GallerySection,
+  HeroProof,
+  InsideSpecs,
+  ReviewsSection,
+  StickyCta,
+  StorySection,
+  TrustBar,
+  WarrantySection,
+  WashSection,
+} from '../components/Upgrade'
 import { WaitlistForm } from '../components/WaitlistForm'
+import { promises } from '../promises'
 import { config } from '../config'
 import { dict, fill } from '../i18n'
 import type { PageProps } from '../pageLoaders'
@@ -27,14 +40,27 @@ export default function HomePage({ route }: PageProps) {
   // Quiz answers, shared with the second form at the bottom of the page.
   const [quiz, setQuiz] = useState<{ answers: QuizAnswers; result: QuizResult }>()
 
+  // FAQ: the base list plus answers that depend on switched-on promises (src/promises.ts).
+  const u = t.upgrade.faq
+  const faqItems = t.faq.items.map((f, i) => ({
+    q: f.q,
+    // Item 5 is delivery: with free shipping switched on, its answer says so.
+    a: i === 5 && promises.freeShipping ? u.shippingA : fill(f.a, vars),
+  }))
+  faqItems.push({ q: u.returnQ, a: promises.trialNights !== false ? fill(u.returnTrialA, { n: promises.trialNights }) : u.returnA })
+  if (promises.foamWarrantyYears !== false) faqItems.push({ q: u.warrantyQ, a: fill(u.warrantyA, { n: promises.foamWarrantyYears }) })
+
   return (
     <Layout route={route}>
+      <TrustBar lang={lang} />
+
       {/* 1. Hero */}
-      <section className="container-page grid gap-8 pt-8 pb-14 sm:pt-14 md:grid-cols-2 md:items-center">
+      <section id="hero" className="container-page grid gap-8 pt-8 pb-14 sm:pt-14 md:grid-cols-2 md:items-center">
         <div>
           <p className="eyebrow mb-3">{t.hero.eyebrow}</p>
           <h1 className="mb-4 text-4xl leading-tight font-semibold sm:text-5xl">{t.hero.title}</h1>
-          <p className="mb-6 text-lg leading-relaxed text-muted">{fill(t.hero.subtitle, vars)}</p>
+          <p className="mb-4 text-lg leading-relaxed text-muted">{fill(t.hero.subtitle, vars)}</p>
+          <HeroProof lang={lang} />
           <a href="#kviz" className="btn-primary w-full text-lg sm:w-auto">
             {t.hero.cta}
           </a>
@@ -94,8 +120,12 @@ export default function HomePage({ route }: PageProps) {
               </ul>
             )}
           </BedLayers>
+          <InsideSpecs lang={lang} />
         </div>
       </section>
+
+      <WarrantySection lang={lang} />
+      <WashSection lang={lang} />
 
       {/* 4. Quiz */}
       <section id="kviz" aria-labelledby="kviz-title" className="on-plum bg-plum py-14 text-white">
@@ -142,6 +172,9 @@ export default function HomePage({ route }: PageProps) {
                   <th scope="col" className="px-4 py-3 font-semibold sm:px-6">
                     {t.sizes.colWeight}
                   </th>
+                  <th scope="col" className="hidden px-4 py-3 font-semibold sm:table-cell sm:px-6">
+                    {t.upgrade.breeds.col}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -153,7 +186,11 @@ export default function HomePage({ route }: PageProps) {
                     <td className="px-4 py-4 whitespace-nowrap sm:px-6">
                       {s.length} x {s.width} cm
                     </td>
-                    <td className="px-4 py-4 whitespace-nowrap sm:px-6">{weightLabel(s.id, lang)}</td>
+                    <td className="px-4 py-4 whitespace-nowrap sm:px-6">
+                      {weightLabel(s.id, lang)}
+                      <span className="block text-sm whitespace-normal text-muted sm:hidden">{t.upgrade.breeds[s.id]}</span>
+                    </td>
+                    <td className="hidden px-4 py-4 text-muted sm:table-cell sm:px-6">{t.upgrade.breeds[s.id]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -187,6 +224,8 @@ export default function HomePage({ route }: PageProps) {
         </div>
       </section>
 
+      <GallerySection lang={lang} />
+
       {/* 6. How it works */}
       <section aria-labelledby="kako" className="bg-white py-14">
         <div className="container-page">
@@ -213,13 +252,17 @@ export default function HomePage({ route }: PageProps) {
         </div>
       </section>
 
+      <StorySection lang={lang} />
+      <BadgesStrip lang={lang} />
+      <ReviewsSection lang={lang} />
+
       {/* 7. FAQ */}
       <section aria-labelledby="vprasanja" className="py-14">
         <div className="container-page max-w-3xl">
           <h2 id="vprasanja" className="mb-8 text-3xl font-semibold">
             {t.faq.title}
           </h2>
-          <Faq items={t.faq.items.map((f) => ({ q: f.q, a: fill(f.a, vars) }))} />
+          <Faq items={faqItems} />
         </div>
       </section>
 
@@ -237,6 +280,7 @@ export default function HomePage({ route }: PageProps) {
           </div>
         </div>
       </section>
+      <StickyCta lang={lang} hideOn={['hero', 'kviz', 'prijava']} />
     </Layout>
   )
 }

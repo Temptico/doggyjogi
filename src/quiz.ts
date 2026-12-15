@@ -14,6 +14,8 @@ export interface QuizAnswers {
   dogName: string
   breed: string
   weightKg: number
+  /** Nose to base of tail in cm, 0 = unknown. */
+  lengthCm: number
   age: Age
   sleep: Sleep
   joints: Joints
@@ -26,6 +28,8 @@ export interface QuizResult {
   size: SizeId | null
   /** True when the size was raised by one because the dog sleeps stretched out near the upper limit. */
   upsized: boolean
+  /** Lying length the dog needs (cm) when its length raised the size, otherwise undefined. */
+  needCm?: number
   /** Recommended model: "bolster" (Z robom) for a dog that sleeps curled up, likes to lean or is a senior. */
   model: ModelId
 }
@@ -57,7 +61,13 @@ export function modelFor(a: Pick<QuizAnswers, 'age' | 'sleep'>): ModelId {
   return a.sleep === 'curled' || a.sleep === 'leans' || a.age === 'senior' ? 'bolster' : 'flat'
 }
 
-export function recommend(a: Pick<QuizAnswers, 'weightKg' | 'age' | 'sleep'>): QuizResult {
+/** Lying length a dog needs: its length stretched out, less when it sleeps curled up. */
+export function lyingNeed(lengthCm: number, sleep: Sleep): number {
+  const f = sleep === 'stretched' ? 1 : sleep === 'curled' ? 0.75 : 0.9
+  return Math.round(lengthCm * f)
+}
+
+export function recommend(a: Pick<QuizAnswers, 'weightKg' | 'age' | 'sleep'> & { lengthCm?: number }): QuizResult {
   const model = modelFor(a)
   if (a.weightKg < config.quiz.smallDogKg) return { size: null, upsized: false, model }
 
@@ -70,6 +80,12 @@ export function recommend(a: Pick<QuizAnswers, 'weightKg' | 'age' | 'sleep'>): Q
       size = next
       upsized = true
     }
+  }
+  // Length: the smallest size whose lying area is long enough, if that is bigger than the weight-based size.
+  if (a.lengthCm && a.lengthCm > 0) {
+    const need = lyingNeed(a.lengthCm, a.sleep)
+    const fit = config.product.sizes.find((s) => s.length >= need) ?? config.product.sizes[config.product.sizes.length - 1]
+    if (order.indexOf(fit.id) > order.indexOf(size)) return { size: fit.id, upsized: false, needCm: need, model }
   }
   return { size, upsized, model }
 }
@@ -91,12 +107,20 @@ const band = (kg: number) => {
   return `${lo}-${lo + 5}`
 }
 
+/** Length band of 10 cm for the tag: 73 cm -> "70-80". */
+const band10 = (cm: number) => {
+  const lo = Math.floor(cm / 10) * 10
+  return `${lo}-${lo + 10}`
+}
+
 /** Omnisend tags for a sign-up. Quiz tags are added only when the quiz was completed. */
 export function waitlistTags(input: {
   lang: Lang
   answers?: QuizAnswers
   result?: QuizResult
   utmSource?: string
+  /** Interest in a spare cover, from the waitlist form checkbox. */
+  spareCover?: boolean
 }): string[] {
   const tags = [config.omnisend.waitlistTag, `jezik-${input.lang}`]
   const { answers: a, result: r } = input
@@ -104,6 +128,7 @@ export function waitlistTags(input: {
     tags.push(
       `velikost-${r.size ?? 'premajhen'}`,
       `teza-${band(a.weightKg)}`,
+      `dolzina-${a.lengthCm > 0 ? band10(a.lengthCm) : 'ne-vem'}`,
       `starost-${{ puppy: 'mladicek', adult: 'odrasel', senior: 'starejsi' }[a.age]}`,
       `spanje-${{ stretched: 'stegnjen', curled: 'zvit', leans: 'naslonjen', both: 'razlicno' }[a.sleep]}`,
       `sklepi-${{ yes: 'da', no: 'ne', unsure: 'ne-vem' }[a.joints]}`,
@@ -114,6 +139,7 @@ export function waitlistTags(input: {
   } else {
     tags.push('kviz-ni-izpolnjen')
   }
+  if (input.spareCover) tags.push('rezervna-prevleka')
   tags.push(`utm-${slug(input.utmSource ?? '') || 'direct'}`)
   return tags
 }
@@ -129,6 +155,8 @@ export function parseAnswers(raw: Record<string, unknown>): QuizAnswers | undefi
   if (!Number.isFinite(weightKg) || weightKg < config.quiz.minKg || weightKg > config.quiz.maxKg) return undefined
   if (!ages.includes(age) || !sleeps.includes(sleep) || !jointsOptions.includes(joints)) return undefined
   if (!urineOptions.includes(urine) || !budgets.includes(budget)) return undefined
+  const lengthRaw = Number(raw.lengthCm ?? 0)
+  const lengthCm = Number.isFinite(lengthRaw) && lengthRaw >= config.quiz.minCm && lengthRaw <= config.quiz.maxCm ? Math.round(lengthRaw) : 0
   const text = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 80) : '')
-  return { dogName: text(raw.dogName), breed: text(raw.breed), weightKg: Math.round(weightKg), age, sleep, joints, urine, budget }
+  return { dogName: text(raw.dogName), breed: text(raw.breed), weightKg: Math.round(weightKg), lengthCm, age, sleep, joints, urine, budget }
 }

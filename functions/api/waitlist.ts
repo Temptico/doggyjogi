@@ -82,6 +82,7 @@ async function readBody(request: Request): Promise<{ data: Record<string, unknow
   data.answers = data
   data.utm = Object.fromEntries(UTM_KEYS.map((k) => [k, data[k]]).filter(([, v]) => v))
   data.consent = data.consent === 'true' || data.consent === 'on'
+  data.spareCover = data.spareCover === 'true' || data.spareCover === 'on'
   return { data, isForm: true }
 }
 
@@ -98,6 +99,7 @@ async function toOmnisend(s: Signup, env: Env): Promise<boolean> {
       dog_name: a.dogName,
       dog_breed: a.breed,
       dog_weight_kg: a.weightKg,
+      dog_length_cm: a.lengthCm || '',
       dog_age: a.age,
       dog_sleep: a.sleep,
       dog_joints: a.joints,
@@ -244,7 +246,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     ip,
     userAgent: request.headers.get('user-agent') ?? '',
     at: new Date().toISOString(),
-    tags: waitlistTags({ lang, answers, result, utmSource: utm.utm_source }),
+    tags: waitlistTags({ lang, answers, result, utmSource: utm.utm_source, spareCover: data.spareCover === true }),
   }
 
   let stored = false

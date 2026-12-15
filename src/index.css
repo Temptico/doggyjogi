@@ -227,3 +227,8 @@ html.dj-consent-open body {
 :is(h1, h2, h3):not([class*='font-']) {
   font-weight: 800;
 }
+
+/* The sticky call to action on phones gives way to the cookie banner. */
+html.dj-consent-open .sticky-cta {
+  display: none;
+}

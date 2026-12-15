@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { config, type Lang } from '../config'
-import { dict } from '../i18n'
+import { dict, fill } from '../i18n'
+import { promises } from '../promises'
 import type { QuizAnswers, QuizResult } from '../quiz'
 import { newEventId, readUtm, rememberLead, UTM_KEYS } from '../tracking'
 
@@ -28,6 +29,7 @@ export function WaitlistForm({
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [consent, setConsent] = useState(false)
+  const [spareCover, setSpareCover] = useState(false)
   const [errors, setErrors] = useState<{ email?: string; consent?: string }>({})
   const [status, setStatus] = useState<Status>('idle')
 
@@ -55,6 +57,7 @@ export function WaitlistForm({
           email: email.trim(),
           name: name.trim(),
           consent: true,
+          spareCover,
           lang,
           eventId,
           answers,
@@ -131,6 +134,23 @@ export function WaitlistForm({
         <label htmlFor={`${id}-website`}>{t.honeypot}</label>
         <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
+
+      {promises.spareCoverDiscount !== false && (
+        <div className="flex items-start gap-3">
+          <input
+            id={`${id}-spare`}
+            name="spareCover"
+            type="checkbox"
+            value="true"
+            checked={spareCover}
+            onChange={(e) => setSpareCover(e.currentTarget.checked)}
+            className="mt-0.5 h-6 w-6 shrink-0 accent-plum"
+          />
+          <label htmlFor={`${id}-spare`} className="text-sm leading-relaxed">
+            {fill(dict[lang].upgrade.spareCover, { percent: promises.spareCoverDiscount })}
+          </label>
+        </div>
+      )}
 
       <div>
         <div className="flex items-start gap-3">

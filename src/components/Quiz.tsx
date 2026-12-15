@@ -18,17 +18,20 @@ import {
   type Sleep,
   type Urine,
 } from '../quiz'
+import { promises } from '../promises'
 import { track } from '../tracking'
 import { Picture } from './Picture'
 import { WaitlistForm } from './WaitlistForm'
 
-const STEPS = ['name', 'breed', 'weight', 'age', 'sleep', 'joints', 'urine', 'budget'] as const
+const STEPS = ['name', 'breed', 'weight', 'length', 'age', 'sleep', 'joints', 'urine', 'budget'] as const
 type Step = (typeof STEPS)[number]
 
 interface Draft {
   dogName: string
   breed: string
   weightKg: number
+  /** 0 = unknown. */
+  lengthCm: number
   age?: Age
   sleep?: Sleep
   joints?: Joints
@@ -46,7 +49,7 @@ const CHOICES: readonly Step[] = ['age', 'sleep', 'joints', 'urine', 'budget']
 export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAnswers, r: QuizResult) => void }) {
   const t = dict[lang].quiz
   const [index, setIndex] = useState(0)
-  const [draft, setDraft] = useState<Draft>({ dogName: '', breed: '', weightKg: config.quiz.defaultKg })
+  const [draft, setDraft] = useState<Draft>({ dogName: '', breed: '', weightKg: config.quiz.defaultKg, lengthCm: config.quiz.defaultCm })
   const [done, setDone] = useState<{ answers: QuizAnswers; result: QuizResult } | null>(null)
   const [pickError, setPickError] = useState(false)
   const [started, setStarted] = useState(false)
@@ -83,6 +86,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
       dogName: draft.dogName.trim().slice(0, 40),
       breed: draft.breed.trim().slice(0, 60),
       weightKg: draft.weightKg,
+      lengthCm: draft.lengthCm,
       age: draft.age!,
       sleep: draft.sleep!,
       joints: draft.joints!,
@@ -167,7 +171,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
       </div>
 
       <h3 ref={headingRef} tabIndex={-1} id={questionId} className="mb-5 text-2xl font-semibold outline-none sm:text-3xl">
-        {step === 'name' || step === 'breed' || step === 'weight' ? (
+        {step === 'name' || step === 'breed' || step === 'weight' || step === 'length' ? (
           <label htmlFor={`quiz-${step}`}>{title}</label>
         ) : (
           title
@@ -249,6 +253,47 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
         </div>
       )}
 
+      {step === 'length' && (
+        <div>
+          <p className="mb-2 font-display text-5xl font-semibold" aria-hidden="true">
+            {draft.lengthCm > 0 ? draft.lengthCm : '?'} <span className="text-2xl">{t.length.unit}</span>
+          </p>
+          <input
+            id="quiz-length"
+            type="range"
+            min={config.quiz.minCm}
+            max={config.quiz.maxCm}
+            step={1}
+            value={draft.lengthCm > 0 ? draft.lengthCm : config.quiz.defaultCm}
+            disabled={draft.lengthCm === 0}
+            onInput={(e) => set({ lengthCm: Number(e.currentTarget.value) })}
+            aria-valuetext={`${draft.lengthCm} ${t.length.unit}`}
+            aria-describedby="quiz-length-hint"
+            className="slider disabled:opacity-40"
+          />
+          <div className="flex justify-between text-sm text-muted" aria-hidden="true">
+            <span>
+              {config.quiz.minCm} {t.length.unit}
+            </span>
+            <span>
+              {config.quiz.maxCm} {t.length.unit}
+            </span>
+          </div>
+          <p id="quiz-length-hint" className="mt-2 text-sm text-muted">
+            {t.length.hint}
+          </p>
+          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              checked={draft.lengthCm === 0}
+              onChange={(e) => set({ lengthCm: e.currentTarget.checked ? 0 : config.quiz.defaultCm })}
+              className="h-6 w-6 accent-plum"
+            />
+            {t.length.unknown}
+          </label>
+        </div>
+      )}
+
       {step === 'age' && choice('age', ages)}
       {step === 'sleep' && choice('sleep', sleeps)}
       {step === 'joints' && choice('joints', jointsOptions)}
@@ -307,10 +352,13 @@ function QuizResultView({
                 {fill(t.facts, { length: size.length, width: size.width, weight: weightLabel(size.id, lang) })}
               </p>
               <p>
-                {fill(result.upsized ? t.reasonUpsized : overLargest(answers.weightKg) ? t.reasonOver : t.reasonWeight, {
-                  kg: answers.weightKg,
-                })}
+                {result.needCm
+                  ? fill(t.reasonLength, { cm: answers.lengthCm, need: result.needCm, size: size.id })
+                  : fill(result.upsized ? t.reasonUpsized : overLargest(answers.weightKg) ? t.reasonOver : t.reasonWeight, {
+                      kg: answers.weightKg,
+                    })}
               </p>
+              {promises.trialNights !== false && <p>{fill(t.exchange, { n: promises.trialNights })}</p>}
               <p className="rounded-2xl bg-plum-soft p-4">{result.model === 'bolster' ? t.reasonBolster : t.reasonFlat}</p>
             </div>
           ) : (

@@ -2,8 +2,8 @@ import { Pause, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Hero animation: a dog walks to the bed, steps in and lies down (3D, rendered to an 84 KB MP4 from
- * the bed's 3D model; poster = the last frame, 6 KB). The poster is what loads first; the video loads
+ * Hero animation: a dog walks in, steps onto the bed and lies down (10 s video made with Gemini, no sound,
+ * 960x540 H.264, about 470 KB; poster = the last frame, about 18 KB). The poster is what loads first; the video loads
  * only when it is played. It plays once when the hero is visible, unless prefers-reduced-motion is set.
  * A button pauses, plays and replays it (WCAG 2.2.2).
  */
@@ -42,14 +42,14 @@ export function HeroAnimation({ label, play, pause, replay }: { label: string; p
   const action = state === 'playing' ? pause : state === 'ended' ? replay : play
 
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-white">
+    <div className="relative aspect-video overflow-hidden rounded-3xl border border-line bg-[#e9e5dc]">
       <video
         ref={video}
         className="h-full w-full object-cover"
         src="/images/dog-lies-down.mp4"
         poster="/images/dog-lies-down.webp"
-        width={800}
-        height={600}
+        width={960}
+        height={540}
         muted
         playsInline
         preload="none"

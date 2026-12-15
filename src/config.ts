@@ -76,6 +76,10 @@ export const config = {
     minKg: 5,
     maxKg: 80,
     defaultKg: 25,
+    /** Dog length nose to base of tail, slider range and start value in cm. */
+    minCm: 30,
+    maxCm: 120,
+    defaultCm: 70,
     /** Below this weight there is no bed yet; sign-up is still possible. 0 = M covers the smallest dogs. */
     smallDogKg: 0,
     /** A dog that sleeps stretched out and is within this many kg of its size's upper limit gets one size up. */
