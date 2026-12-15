@@ -50,7 +50,7 @@ export const config = {
   },
 
   /** "Last updated" of the privacy policy (ISO). */
-  privacyUpdated: '2026-12-07',
+  privacyUpdated: '2026-12-15',
 
   product: {
     /** Launch season, shown on the page. */

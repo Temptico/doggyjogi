@@ -45,7 +45,6 @@ While a value is missing it stays visible in square brackets. The production bui
 | `[VPIŠI E-MAIL]` | `config.contact.email` |
 | `[PODATKI PODJETJA]` | `config.company.details` (address, registry, OIB) |
 | `[ROK HRAMBE]` | `src/i18n.ts`, privacy policy SL and HR |
-| `[PRAVNA PODLAGA ZA CONVERSIONS API]` | `src/i18n.ts`, privacy policy SL and HR (legal review) |
 
 Empty strings switch a feature off instead: `config.measurement.metaPixelId`, `googleSiteVerification`,
 `config.video.youtubeUrl`.
@@ -69,8 +68,9 @@ checks honeypot, e-mail, consent and a per-IP rate limit (5 per 10 minutes per i
    `utm-<source>` (or `kviz-ni-izpolnjen` without the quiz).
 2. If Omnisend fails or has no key: Google Sheets through `apps-script/waitlist-fallback.gs` (setup in the file).
 3. Meta Conversions API: `Lead` with hashed e-mail, IP, user agent, `_fbp`/`_fbc`, `velikost`, `model`, and the same
-   `event_id` as the browser Pixel event on `/hvala` (deduplication). Sent for every sign-up (owner's decision,
-   7.12.2026); the privacy policy says so.
+   `event_id` as the browser Pixel event on `/hvala` (deduplication). Sent only when the visitor accepted cookies on the
+   banner (the form sends `adsConsent`; owner's decision, 15.12.2026, replaces "every sign-up" of 7.12.2026); the
+   privacy policy says so.
 
 ### Omnisend setup
 

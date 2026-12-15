@@ -13,6 +13,15 @@ type Status = 'idle' | 'sending' | 'error' | 'rate'
  * Waitlist form. With JavaScript it posts JSON to /api/waitlist and moves to /hvala; without it the browser
  * posts the same fields as a normal form and the Function redirects. Quiz answers travel as hidden fields.
  */
+/** Cookie banner decision (public/consent.js). Only "accepted" lets the Function send the Lead to Meta. */
+function hasAdsConsent(): boolean {
+  try {
+    return localStorage.getItem('dj_consent') === 'accepted'
+  } catch {
+    return false
+  }
+}
+
 export function WaitlistForm({
   lang,
   id,
@@ -57,6 +66,7 @@ export function WaitlistForm({
           email: email.trim(),
           name: name.trim(),
           consent: true,
+          adsConsent: hasAdsConsent(),
           spareCover,
           lang,
           eventId,

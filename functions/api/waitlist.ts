@@ -82,6 +82,8 @@ async function readBody(request: Request): Promise<{ data: Record<string, unknow
   data.answers = data
   data.utm = Object.fromEntries(UTM_KEYS.map((k) => [k, data[k]]).filter(([, v]) => v))
   data.consent = data.consent === 'true' || data.consent === 'on'
+  // A plain form post (no JavaScript) cannot know the cookie decision, so it never goes to Meta.
+  data.adsConsent = false
   data.spareCover = data.spareCover === 'true' || data.spareCover === 'on'
   return { data, isForm: true }
 }
@@ -160,7 +162,7 @@ async function toSheets(s: Signup, env: Env): Promise<boolean> {
   return ok
 }
 
-/** Lead to the Meta Conversions API. Sent for every sign-up (decision of the site owner, see README). */
+/** Lead to the Meta Conversions API. Sent only when the visitor accepted cookies on the banner (see README). */
 async function toMeta(s: Signup, request: Request, env: Env): Promise<void> {
   const pixelId = config.measurement.metaPixelId
   if (!pixelId || !env.META_CAPI_TOKEN) return
@@ -264,7 +266,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
   if (!stored) return fail('server', 502)
 
-  context.waitUntil(toMeta(signup, request, env).catch((e) => console.error('Meta CAPI error', e)))
+  if (data.adsConsent === true) context.waitUntil(toMeta(signup, request, env).catch((e) => console.error('Meta CAPI error', e)))
 
   return isForm ? Response.redirect(thanks, 303) : json({ ok: true, eventId })
 }
