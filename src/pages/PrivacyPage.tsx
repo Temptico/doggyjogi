@@ -5,7 +5,7 @@ import type { PageProps } from '../pageLoaders'
 
 export default function PrivacyPage({ route }: PageProps) {
   const t = dict[route.lang].privacy
-  const vars = { company: config.company.legalName, details: config.company.details, email: config.contact.email }
+  const vars = { company: config.company.legalName, details: config.company.details[route.lang], email: config.contact.email }
   const date = new Date(config.privacyUpdated).toLocaleDateString(route.lang === 'hr' ? 'hr-HR' : 'sl-SI', {
     day: 'numeric',
     month: 'long',

@@ -1,7 +1,7 @@
 /**
  * Breed photos for the quiz (public/images/breeds/<slug>.webp, dog cut out, lying, facing left).
  * Each entry lists the SL and HR names from i18n quiz.breed.list. A breed with photo: false shows the empty bed
- * until its photo is added; brief in docs/fotografije-pasem.md.
+ * until its photo is added; brief in docs/fotografije-pasem.md. Breeds not on the list show the mixed-breed dog.
  */
 const BREEDS: { slug: string; names: string[]; photo: boolean }[] = [
   { slug: 'ameriski-stafordsirski-terier', names: ['Ameriški stafordširski terier', 'Američki stafordski terijer'], photo: true },
@@ -34,18 +34,26 @@ const BREEDS: { slug: string; names: string[]; photo: boolean }[] = [
   { slug: 'svicarski-beli-ovcar', names: ['Švicarski beli ovčar', 'Švicarski bijeli ovčar'], photo: true },
   { slug: 'vajmarski-pticar', names: ['Vajmarski ptičar', 'Weimarski ptičar'], photo: true },
   { slug: 'welsh-corgi', names: ['Welsh corgi', 'Velški corgi'], photo: true },
-  { slug: 'zlati-prinasalec', names: ['Zlati prinašalec', 'Zlatni retriver'], photo: false },
-  { slug: 'mesanec', names: ['Mešanec', 'Mješanac'], photo: false },
+  { slug: 'zlati-prinasalec', names: ['Zlati prinašalec', 'Zlatni retriver'], photo: true },
+  { slug: 'mesanec', names: ['Mešanec', 'Mješanac'], photo: true },
 ]
 
 const norm = (s: string) => s.trim().toLocaleLowerCase('sl')
 const bySlugName = new Map(BREEDS.flatMap((b) => b.names.map((n) => [norm(n), b] as const)))
 
-/** Photo slug for a typed breed name, or null when the breed is unknown or has no photo yet. */
+/**
+ * Photo slug for a typed breed name. A breed that is not on the list shows the mixed-breed dog; an empty field,
+ * or a listed breed whose photo is missing, shows the empty bed (null).
+ */
 export function breedPhoto(name: string): string | null {
+  if (!name.trim()) return null
   const b = bySlugName.get(norm(name))
-  return b?.photo ? b.slug : null
+  if (!b) return 'mesanec'
+  return b.photo ? b.slug : null
 }
+
+/** True when the name is one of the list breeds (SL or HR). */
+export const isListedBreed = (name: string) => bySlugName.has(norm(name))
 
 /** For tests: every list name must map to an entry. */
 export const breedNames = () => [...bySlugName.keys()]

@@ -1,13 +1,14 @@
+import { useEffect, useState } from 'react'
 import type { Lang } from '../config'
 import { dict, fill } from '../i18n'
-import { breedPhoto } from '../breeds'
+import { breedPhoto, isListedBreed } from '../breeds'
 
 type Model = 'flat' | 'bolster'
 
 /**
  * The chosen breed lying on the bed (3D render of the bed, cut-out breed photo on top).
  * Canvas is 900x540; the dog image (480x347, paws at the bottom) is placed on the mattress per bed model.
- * Unknown breeds or breeds without a photo show the empty bed.
+ * Breeds not on the list show the mixed-breed dog; an empty field shows the empty bed.
  */
 const DOG_POS: Record<Model, { left: string; top: string }> = {
   bolster: { left: '22.2%', top: '4.6%' },
@@ -16,9 +17,17 @@ const DOG_POS: Record<Model, { left: string; top: string }> = {
 
 export function BreedBed({ lang, breed, model, className = '' }: { lang: Lang; breed: string; model: Model; className?: string }) {
   const t = dict[lang].quiz.breed
-  const slug = breedPhoto(breed)
+  // A listed breed shows at once; free text (shown as the mixed-breed dog) only after typing pauses, so the
+  // mixed-breed dog does not flash in while someone is still typing a listed name.
+  const [typed, setTyped] = useState(breed)
+  useEffect(() => {
+    const id = setTimeout(() => setTyped(breed), 700)
+    return () => clearTimeout(id)
+  }, [breed])
+  const settled = !breed.trim() || isListedBreed(breed) ? breed : typed
+  const slug = breedPhoto(settled)
   const modelName = dict[lang].models[model].name
-  const alt = slug ? fill(t.previewAlt, { breed: breed.trim(), model: modelName }) : fill(t.previewAltEmpty, { model: modelName })
+  const alt = slug ? fill(t.previewAlt, { breed: settled.trim(), model: modelName }) : fill(t.previewAltEmpty, { model: modelName })
 
   return (
     <figure className={className}>

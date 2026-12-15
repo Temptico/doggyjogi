@@ -36,8 +36,11 @@ export const config = {
 
   company: {
     legalName: 'Enigma 101 Global j.d.o.o.',
-    /** Address, registry and tax numbers for the privacy policy. Placeholder until filled. */
-    details: '[PODATKI PODJETJA]',
+    /** Address, registry and tax numbers for the privacy policy, per language. */
+    details: {
+      sl: 'Gajeva ulica 42, 10000 Zagreb, Hrvaška, MB 6171923, MBS 081673164, ID za DDV HR03945849423',
+      hr: 'Gajeva ulica 42, 10000 Zagreb, Hrvatska, MB 6171923, MBS 081673164, OIB 03945849423',
+    },
     country: 'HR',
   },
 

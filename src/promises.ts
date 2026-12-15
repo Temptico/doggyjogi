@@ -10,13 +10,13 @@ export const promises = {
   /** Trial nights with free return / size exchange. false or a number of nights. */
   trialNights: false as false | number, // 60 when agreed
   /** Years of warranty against foam sagging. false or a number of years. */
-  foamWarrantyYears: false as false | number, // 10 when agreed
+  foamWarrantyYears: 10 as false | number,
   freeShipping: false,
-  klarna: false,
+  klarna: true,
   /** Outer cover washing temperature in °C (a product fact, on by default). */
   washTemp: 60 as false | number,
-  oekoTex: false,
-  madeInEurope: false,
+  oekoTex: true,
+  madeInEurope: true,
   /** Discount on a spare cover bought with the bed, in %. Asked as interest in the waitlist form. */
   spareCoverDiscount: 10 as false | number,
 }
