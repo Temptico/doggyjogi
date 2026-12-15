@@ -41,6 +41,10 @@ const sl = {
     earlyBird: 'Prvih {count} na čakalni listi dobi {percent} % popusta ob lansiranju.',
     imageAlt: 'Velik pes spi na postelji DoggyJogi',
     placeholder: 'Tu pride hero fotografija: velik pes na postelji DoggyJogi',
+    animationAlt: 'Animacija: pes pride do postelje DoggyJogi z robom, stopi nanjo in se uleže.',
+    play: 'Predvajaj animacijo',
+    pause: 'Ustavi animacijo',
+    replay: 'Ponovi animacijo',
   },
   problem: {
     title: 'Zakaj večji psi slabo spijo',
@@ -59,9 +63,12 @@ const sl = {
       },
     ],
   },
+  /** Large faint decorative words behind sections (BigWord). */
+  bigWords: { solution: 'Opora', sizes: 'Prostor', final: 'Mir' },
   solution: {
     title: 'Kako je narejena postelja DoggyJogi',
     lead: 'Štiri stvari, ki skupaj dajo posteljo za velikega psa.',
+    imageAlt: 'Postelja DoggyJogi z robom, razstavljena na plasti: protizdrsno dno, rob, nosilna pena, memory pena, vodoodporna notranja prevleka in zunanja prevleka.',
     items: [
       {
         title: 'Dve plasti pene',
@@ -173,13 +180,14 @@ const sl = {
       title: 'Za tvojega psa priporočamo model {model}, velikost {size}',
       facts: '{length} x {width} cm, za pse {weight}.',
       reasonWeight: 'Pri {kg} kg je to velikost, ki jo predvidevamo za to težo.',
+      reasonOver: 'Pri {kg} kg priporočamo XL, našo največjo velikost. Predvidena je za pse do 40 kg.',
       reasonUpsized:
         'Pri {kg} kg je blizu zgornje meje manjše velikosti, in ker rad spi stegnjen, priporočamo eno številko večjo, da ima dovolj prostora.',
       reasonBolster: 'Model Z robom je za pse, ki spijo zviti, se radi naslonijo ali so starejši: rob jim da oporo za glavo in hrbet.',
       reasonFlat: 'Model Ravna je za pse, ki se radi stegnejo: brez roba imajo vso površino za ležanje.',
       smallTitle: 'Za manjše pse postelje še pripravljamo.',
       smallText:
-        'Pri {kg} kg je tvoj pes manjši od naše najmanjše velikosti M (od 15 kg). Prijavi se vseeno: ko bo na voljo manjša velikost, izveš prvi.',
+        'Pri {kg} kg je tvoj pes manjši od naše najmanjše velikosti M. Prijavi se vseeno: ko bo na voljo manjša velikost, izveš prvi.',
       imageAlt: 'Postelja DoggyJogi velikosti {size}',
       placeholder: 'Tu pride fotografija postelje velikosti {size}',
       formTitle: 'Rezerviraj svoje mesto na čakalni listi',
@@ -195,7 +203,11 @@ const sl = {
     colWeight: 'Teža psa',
     weightRange: '{min}-{max} kg',
     weightOpen: '{min}+ kg',
-    dimsNote: 'Mere pomenijo ležalno površino. Pri modelu Z robom je postelja zunaj večja za rob.',
+    weightUpTo: 'do {max} kg',
+    dimsNote: 'Mere pomenijo ležalno površino. Model Z robom je zunaj 20 cm daljši in 10 cm širši.',
+    pick: 'Izberi velikost',
+    visualCaption: '{size}: ležalna površina {dims}, za pse {weight}',
+    visualNote: 'Pogled od spredaj, model Z robom, v merilu.',
     price: 'Cena bo objavljena ob lansiranju. Prijavljeni na čakalno listo jo izvedo prvi.',
     note: 'Prvih {count} na čakalni listi dobi {percent} % popusta.',
   },
@@ -216,7 +228,7 @@ const sl = {
       },
       {
         q: 'Kako izberem pravo velikost?',
-        a: 'Najlažje s kvizom na tej strani. Vodilo: do 25 kg velikost M, od 25 do 40 kg velikost L, nad 40 kg velikost XL. Če pes rad spi stegnjen in je blizu zgornje meje, izberi eno večjo.',
+        a: 'Najlažje s kvizom na tej strani. Vodilo: do 12 kg velikost M, od 12 do 25 kg velikost L, od 25 do 40 kg velikost XL. Za pse nad 40 kg je XL naša največja velikost. Če pes rad spi stegnjen in je blizu zgornje meje, izberi eno večjo.',
       },
       {
         q: 'Kakšna je razlika med modeloma Ravna in Z robom?',
@@ -376,6 +388,10 @@ const hr: Dict = {
     earlyBird: 'Prvih {count} na listi čekanja dobiva {percent} % popusta pri lansiranju.',
     imageAlt: 'Veliki pas spava na krevetu DoggyJogi',
     placeholder: 'Ovdje dolazi hero fotografija: veliki pas na krevetu DoggyJogi',
+    animationAlt: 'Animacija: pas dolazi do kreveta DoggyJogi s rubom, staje na njega i liježe.',
+    play: 'Pokreni animaciju',
+    pause: 'Zaustavi animaciju',
+    replay: 'Ponovi animaciju',
   },
   problem: {
     title: 'Zašto veći psi loše spavaju',
@@ -394,9 +410,11 @@ const hr: Dict = {
       },
     ],
   },
+  bigWords: { solution: 'Oslonac', sizes: 'Prostor', final: 'Mir' },
   solution: {
     title: 'Kako je napravljen krevet DoggyJogi',
     lead: 'Četiri stvari koje zajedno čine krevet za velikog psa.',
+    imageAlt: 'Krevet DoggyJogi s rubom, rastavljen na slojeve: protuklizno dno, rub, nosiva pjena, memory pjena, vodootporna unutarnja navlaka i vanjska navlaka.',
     items: [
       {
         title: 'Dva sloja pjene',
@@ -508,13 +526,14 @@ const hr: Dict = {
       title: 'Za tvog psa preporučujemo model {model}, veličina {size}',
       facts: '{length} x {width} cm, za pse {weight}.',
       reasonWeight: 'Za {kg} kg to je veličina predviđena za tu težinu.',
+      reasonOver: 'Za {kg} kg preporučujemo XL, našu najveću veličinu. Predviđena je za pse do 40 kg.',
       reasonUpsized:
         'Sa {kg} kg blizu je gornje granice manje veličine, a budući da voli spavati ispružen, preporučujemo broj veću, da ima dovoljno prostora.',
       reasonBolster: 'Model S rubom je za pse koji spavaju sklupčani, vole se nasloniti ili su stariji: rub im daje oslonac za glavu i leđa.',
       reasonFlat: 'Model Ravni je za pse koji se vole ispružiti: bez ruba imaju cijelu površinu za ležanje.',
       smallTitle: 'Krevete za manje pse još pripremamo.',
       smallText:
-        'Sa {kg} kg tvoj je pas manji od naše najmanje veličine M (od 15 kg). Ipak se prijavi: kad bude dostupna manja veličina, saznaješ prvi.',
+        'Sa {kg} kg tvoj je pas manji od naše najmanje veličine M. Ipak se prijavi: kad bude dostupna manja veličina, saznaješ prvi.',
       imageAlt: 'Krevet DoggyJogi veličine {size}',
       placeholder: 'Ovdje dolazi fotografija kreveta veličine {size}',
       formTitle: 'Rezerviraj svoje mjesto na listi čekanja',
@@ -530,7 +549,11 @@ const hr: Dict = {
     colWeight: 'Težina psa',
     weightRange: '{min}-{max} kg',
     weightOpen: '{min}+ kg',
-    dimsNote: 'Dimenzije označavaju površinu za ležanje. Model S rubom izvana je veći za rub.',
+    weightUpTo: 'do {max} kg',
+    dimsNote: 'Dimenzije označavaju površinu za ležanje. Model S rubom izvana je 20 cm duži i 10 cm širi.',
+    pick: 'Odaberi veličinu',
+    visualCaption: '{size}: površina za ležanje {dims}, za pse {weight}',
+    visualNote: 'Pogled sprijeda, model S rubom, u mjerilu.',
     price: 'Cijena će biti objavljena pri lansiranju. Prijavljeni na listu čekanja saznaju je prvi.',
     note: 'Prvih {count} na listi čekanja dobiva {percent} % popusta.',
   },
@@ -551,7 +574,7 @@ const hr: Dict = {
       },
       {
         q: 'Kako odabrati pravu veličinu?',
-        a: 'Najlakše kvizom na ovoj stranici. Smjernica: do 25 kg veličina M, od 25 do 40 kg veličina L, iznad 40 kg veličina XL. Ako pas voli spavati ispružen i blizu je gornje granice, odaberi broj veću.',
+        a: 'Najlakše kvizom na ovoj stranici. Smjernica: do 12 kg veličina M, od 12 do 25 kg veličina L, od 25 do 40 kg veličina XL. Za pse iznad 40 kg XL je naša najveća veličina. Ako pas voli spavati ispružen i blizu je gornje granice, odaberi broj veću.',
       },
       {
         q: 'Koja je razlika između modela Ravni i S rubom?',

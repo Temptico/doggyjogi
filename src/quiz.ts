@@ -38,10 +38,18 @@ export const budgets: Budget[] = ['to100', '100-150', '150-200', '200plus']
 
 const order: SizeId[] = ['M', 'L', 'XL']
 
-/** Size by weight alone: up to 25 kg M, over 25 up to 40 kg L, over 40 kg XL (limits from config). */
+/** Size by weight alone: up to 12 kg M, over 12 up to 25 kg L, over 25 kg XL (limits from config).
+ *  Heavier than the largest size's limit still gets the largest size. */
 export function sizeForWeight(kg: number): SizeId {
-  const fit = config.product.sizes.find((s) => s.maxKg === null || kg <= s.maxKg)
-  return fit!.id
+  const sizes = config.product.sizes
+  const fit = sizes.find((s) => s.maxKg === null || kg <= s.maxKg) ?? sizes[sizes.length - 1]
+  return fit.id
+}
+
+/** True when the dog is heavier than the largest size's guide limit (XL, 40 kg). */
+export function overLargest(kg: number): boolean {
+  const max = config.product.sizes[config.product.sizes.length - 1].maxKg
+  return max !== null && kg > max
 }
 
 /** "Z robom" if the dog sleeps curled up, likes to lean against something or is a senior, otherwise "Ravna". */

@@ -175,3 +175,49 @@ html.dj-consent-open #consent {
 html.dj-consent-open body {
   padding-bottom: 11rem;
 }
+
+/* Size switcher (SizeVisual): the bed and dog grow and shrink smoothly. */
+.size-visual {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .size-visual {
+    transition: none;
+  }
+}
+
+/* Large faint background word (BigWord). Faint enough that grey text on top keeps 4.5:1. */
+.big-word {
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(6rem, 24vw, 19rem);
+  line-height: 0.9;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--dj-plum-soft) 55%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+.big-word-light {
+  color: color-mix(in srgb, var(--dj-white) 55%, transparent);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .big-word {
+      animation: big-word-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes big-word-drift {
+  from {
+    transform: translateX(6vw);
+  }
+  to {
+    transform: translateX(-10vw);
+  }
+}

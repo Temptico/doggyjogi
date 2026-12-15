@@ -60,9 +60,11 @@ export const config = {
     expandHours: '24-48',
     currency: 'EUR',
     sizes: [
-      { id: 'M', length: 80, width: 60, minKg: 15, maxKg: 25, image: 'size-m' },
-      { id: 'L', length: 100, width: 70, minKg: 25, maxKg: 40, image: 'size-l' },
-      { id: 'XL', length: 120, width: 80, minKg: 40, maxKg: null, image: 'size-xl' },
+      // From the technical drawing (rev. v3): length x width = sleeping area in cm. The model with bolster is
+      // 20 cm longer and 10 cm wider outside (M 80 x 60, L 100 x 70, XL 120 x 80). minKg 0 = "up to maxKg".
+      { id: 'M', length: 60, width: 50, minKg: 0, maxKg: 12, image: 'size-m' },
+      { id: 'L', length: 80, width: 60, minKg: 12, maxKg: 25, image: 'size-l' },
+      { id: 'XL', length: 100, width: 70, minKg: 25, maxKg: 40, image: 'size-xl' },
     ] as Size[],
     /** Models, in display order. Names and descriptions are in src/i18n.ts (models). No prices before launch. */
     models: ['flat', 'bolster'] as ModelId[],
@@ -74,8 +76,8 @@ export const config = {
     minKg: 5,
     maxKg: 80,
     defaultKg: 25,
-    /** Below this weight there is no bed yet; sign-up is still possible. */
-    smallDogKg: 15,
+    /** Below this weight there is no bed yet; sign-up is still possible. 0 = M covers the smallest dogs. */
+    smallDogKg: 0,
     /** A dog that sleeps stretched out and is within this many kg of its size's upper limit gets one size up. */
     stretchMarginKg: 3,
   },

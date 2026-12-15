@@ -7,6 +7,7 @@ import {
   budgets,
   jointsOptions,
   recommend,
+  overLargest,
   sleeps,
   urineOptions,
   type Age,
@@ -305,7 +306,11 @@ function QuizResultView({
               <p className="font-semibold">
                 {fill(t.facts, { length: size.length, width: size.width, weight: weightLabel(size.id, lang) })}
               </p>
-              <p>{fill(result.upsized ? t.reasonUpsized : t.reasonWeight, { kg: answers.weightKg })}</p>
+              <p>
+                {fill(result.upsized ? t.reasonUpsized : overLargest(answers.weightKg) ? t.reasonOver : t.reasonWeight, {
+                  kg: answers.weightKg,
+                })}
+              </p>
               <p className="rounded-2xl bg-plum-soft p-4">{result.model === 'bolster' ? t.reasonBolster : t.reasonFlat}</p>
             </div>
           ) : (

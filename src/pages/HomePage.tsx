@@ -1,9 +1,13 @@
 import { BedDouble, Layers, Package, PawPrint, Shirt, ShieldCheck, Sparkles, Timer, MoveHorizontal } from 'lucide-react'
 import { useState } from 'react'
+import { BedLayers } from '../components/BedLayers'
+import { BigWord } from '../components/BigWord'
 import { Faq } from '../components/Faq'
+import { HeroAnimation } from '../components/HeroAnimation'
 import { Layout } from '../components/Layout'
 import { Picture } from '../components/Picture'
 import { Quiz } from '../components/Quiz'
+import { SizeVisual } from '../components/SizeVisual'
 import { WaitlistForm } from '../components/WaitlistForm'
 import { config } from '../config'
 import { dict, fill } from '../i18n'
@@ -39,13 +43,7 @@ export default function HomePage({ route }: PageProps) {
             {fill(t.hero.earlyBird, early)}
           </p>
         </div>
-        <Picture
-          name={p.heroImage}
-          alt={t.hero.imageAlt}
-          placeholder={t.hero.placeholder}
-          sizes="(min-width: 768px) 480px, 100vw"
-          priority
-        />
+        <HeroAnimation label={t.hero.animationAlt} play={t.hero.play} pause={t.hero.pause} replay={t.hero.replay} />
       </section>
 
       {/* 2. Problem */}
@@ -66,28 +64,36 @@ export default function HomePage({ route }: PageProps) {
       </section>
 
       {/* 3. Solution */}
-      <section aria-labelledby="resitev" className="py-14">
-        <div className="container-page">
+      <section aria-labelledby="resitev" className="relative overflow-x-clip py-14">
+        <BigWord word={t.bigWords.solution} />
+        <div className="container-page relative">
           <h2 id="resitev" className="mb-2 text-3xl font-semibold">
             {t.solution.title}
           </h2>
           <p className="mb-8 text-lg text-muted">{t.solution.lead}</p>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {t.solution.items.map((item, i) => {
-              const Icon = solutionIcons[i]
-              return (
-                <li key={item.title} className="flex gap-4 rounded-3xl border border-line bg-white p-6">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-butter">
-                    <Icon className="h-6 w-6 text-plum" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="mb-1 text-xl font-semibold">{item.title}</h3>
-                    <p className="leading-relaxed text-muted">{fill(item.text, vars)}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
+          <BedLayers alt={t.solution.imageAlt} steps={t.solution.items.length}>
+            {(active) => (
+              <ul className="grid gap-[16vh] pt-[4vh] pb-[12vh] md:gap-[30vh] md:py-[8vh]">
+                {t.solution.items.map((item, i) => {
+                  const Icon = solutionIcons[i]
+                  return (
+                    <li
+                      key={item.title}
+                      className={`flex gap-4 rounded-3xl border-2 bg-white p-6 transition-colors duration-300 ${active === i ? 'border-plum' : 'border-line'}`}
+                    >
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-butter">
+                        <Icon className="h-6 w-6 text-plum" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="mb-1 text-xl font-semibold">{item.title}</h3>
+                        <p className="leading-relaxed text-muted">{fill(item.text, vars)}</p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </BedLayers>
         </div>
       </section>
 
@@ -109,12 +115,19 @@ export default function HomePage({ route }: PageProps) {
       </section>
 
       {/* 5. Sizes and prices (ViewContent fires when this is seen, see public/consent.js) */}
-      <section id="velikosti" aria-labelledby="velikosti-title" data-track-view="ViewContent" className="py-14">
-        <div className="container-page">
+      <section
+        id="velikosti"
+        aria-labelledby="velikosti-title"
+        data-track-view="ViewContent"
+        className="relative overflow-x-clip py-14"
+      >
+        <BigWord word={t.bigWords.sizes} />
+        <div className="container-page relative">
           <h2 id="velikosti-title" className="mb-2 text-3xl font-semibold">
             {t.sizes.title}
           </h2>
           <p className="mb-8 text-lg text-muted">{t.sizes.lead}</p>
+          <SizeVisual lang={lang} />
           <div className="overflow-x-auto rounded-3xl border border-line bg-white">
             <table className="w-full text-left">
               <caption className="sr-only">{t.sizes.caption}</caption>
@@ -211,8 +224,9 @@ export default function HomePage({ route }: PageProps) {
       </section>
 
       {/* 8. Final call to action */}
-      <section id="prijava" aria-labelledby="prijava-title" className="bg-plum-soft py-14">
-        <div className="container-page max-w-xl">
+      <section id="prijava" aria-labelledby="prijava-title" className="relative overflow-x-clip bg-plum-soft py-14">
+        <BigWord word={t.bigWords.final} tone="light" />
+        <div className="container-page relative max-w-xl">
           <PawPrint className="mb-3 h-8 w-8 text-plum" aria-hidden="true" />
           <h2 id="prijava-title" className="mb-2 text-3xl font-semibold">
             {t.final.title}
