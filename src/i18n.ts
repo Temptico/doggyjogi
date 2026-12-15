@@ -193,6 +193,9 @@ const sl = {
       label: 'Katere pasme je?',
       hint: 'Začni pisati in izberi s seznama, ali vpiši svojo.',
       placeholder: 'npr. labradorec',
+      previewAlt: 'Ilustracija: {breed} leži na postelji DoggyJogi, model {model}',
+      previewAltEmpty: 'Ilustracija: postelja DoggyJogi, model {model}',
+      previewNote: 'Ilustracija. Pes in postelja nista v merilu.',
       list: [
         'Ameriški stafordširski terier',
         'Angleški buldog',
@@ -626,6 +629,9 @@ const hr: Dict = {
       label: 'Koje je pasmine?',
       hint: 'Počni pisati i odaberi s popisa ili upiši svoju.',
       placeholder: 'npr. labrador retriver',
+      previewAlt: 'Ilustracija: {breed} leži na krevetu DoggyJogi, model {model}',
+      previewAltEmpty: 'Ilustracija: krevet DoggyJogi, model {model}',
+      previewNote: 'Ilustracija. Pas i krevet nisu u mjerilu.',
       list: [
         'Američki stafordski terijer',
         'Australski ovčar',

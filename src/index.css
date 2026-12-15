@@ -232,3 +232,16 @@ html.dj-consent-open body {
 html.dj-consent-open .sticky-cta {
   display: none;
 }
+
+/* Quiz: breed photo drops onto the bed when a breed is picked. */
+@media (prefers-reduced-motion: no-preference) {
+  .dj-dog-in {
+    animation: dj-dog-in 0.45s ease-out both;
+  }
+}
+@keyframes dj-dog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8%);
+  }
+}

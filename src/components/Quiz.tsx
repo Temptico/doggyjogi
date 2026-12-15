@@ -20,7 +20,7 @@ import {
 } from '../quiz'
 import { promises } from '../promises'
 import { track } from '../tracking'
-import { Picture } from './Picture'
+import { BreedBed } from './BreedBed'
 import { WaitlistForm } from './WaitlistForm'
 
 const STEPS = ['name', 'breed', 'weight', 'length', 'age', 'sleep', 'joints', 'urine', 'budget'] as const
@@ -219,6 +219,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
           <p id="quiz-breed-hint" className="mt-2 text-sm text-muted">
             {t.breed.hint}
           </p>
+          <BreedBed lang={lang} breed={draft.breed} model="bolster" className="mx-auto mt-4 max-w-md" />
         </div>
       )}
 
@@ -368,12 +369,7 @@ function QuizResultView({
           )}
         </div>
         {size && (
-          <Picture
-            name={size.image}
-            alt={fill(t.imageAlt, { size: size.id })}
-            placeholder={fill(t.placeholder, { size: size.id })}
-            sizes="(min-width: 640px) 440px, 100vw"
-          />
+          <BreedBed lang={lang} breed={answers.breed} model={result.model} />
         )}
       </div>
 
