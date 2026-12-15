@@ -46,8 +46,8 @@ export function HeroAnimation({ label, play, pause, replay }: { label: string; p
       <video
         ref={video}
         className="h-full w-full object-cover"
-        src="/images/dog-lies-down.mp4"
-        poster="/images/dog-lies-down.webp"
+        src="/images/dog-walks-in.mp4"
+        poster="/images/dog-walks-in.webp"
         width={960}
         height={540}
         muted
