@@ -1,6 +1,6 @@
 /**
  * Breed photos for the quiz (public/images/breeds/<slug>.webp, dog cut out, lying, facing left).
-* Each entry lists the SL and HR names from i18n quiz.breed.list. A breed with photo: false shows the empty bed
+ * Each entry lists the SL and HR names from i18n quiz.breed.list. A breed with photo: false shows the empty bed
  * until its photo is added; brief in docs/fotografije-pasem.md.
  */
 const BREEDS: { slug: string; names: string[]; photo: boolean }[] = [
