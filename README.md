@@ -44,7 +44,6 @@ While a value is missing it stays visible in square brackets. The production bui
 | --- | --- |
 | `[VPIŠI E-MAIL]` | `config.contact.email` |
 | `[PODATKI PODJETJA]` | `config.company.details` (address, registry, OIB) |
-| `[ROK HRAMBE]` | `src/i18n.ts`, privacy policy SL and HR |
 
 Empty strings switch a feature off instead: `config.measurement.metaPixelId`, `googleSiteVerification`,
 `config.video.youtubeUrl`.

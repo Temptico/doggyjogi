@@ -436,7 +436,7 @@ const sl = {
       },
       {
         h: 'Kako dolgo podatke hranimo',
-        p: ['Do preklica privolitve, najdlje pa [ROK HRAMBE] po lansiranju.'],
+        p: ['Do preklica privolitve, najdlje pa 12 mesecev po lansiranju. Če do lansiranja ne pride, podatke izbrišemo najkasneje 24 mesecev po prijavi.'],
       },
       {
         h: 'Tvoje pravice',
@@ -872,7 +872,7 @@ const hr: Dict = {
       },
       {
         h: 'Koliko dugo čuvamo podatke',
-        p: ['Do povlačenja privole, a najdulje [ROK HRAMBE] nakon lansiranja.'],
+        p: ['Do povlačenja privole, a najdulje 12 mjeseci nakon lansiranja. Ako do lansiranja ne dođe, podatke brišemo najkasnije 24 mjeseca nakon prijave.'],
       },
       {
         h: 'Tvoja prava',
