@@ -10,8 +10,8 @@ type Model = 'flat' | 'bolster'
  * Unknown breeds or breeds without a photo show the empty bed.
  */
 const DOG_POS: Record<Model, { left: string; top: string }> = {
-  bolster: { left: '25%', top: '11.7%' },
-  flat: { left: '25.6%', top: '9.8%' },
+  bolster: { left: '22.2%', top: '4.6%' },
+  flat: { left: '24.4%', top: '5.7%' },
 }
 
 export function BreedBed({ lang, breed, model, className = '' }: { lang: Lang; breed: string; model: Model; className?: string }) {
@@ -24,7 +24,7 @@ export function BreedBed({ lang, breed, model, className = '' }: { lang: Lang; b
     <figure className={className}>
       <div role="img" aria-label={alt} className="relative aspect-[900/540] w-full">
         <img
-          src={`/images/breeds/bed-${model}.webp`}
+          src={`/images/breeds/bed-${model}.webp?v=2`}
           alt=""
           width={900}
           height={540}
@@ -34,7 +34,7 @@ export function BreedBed({ lang, breed, model, className = '' }: { lang: Lang; b
         {slug && (
           <img
             key={slug}
-            src={`/images/breeds/${slug}.webp`}
+            src={`/images/breeds/${slug}.webp?v=2`}
             alt=""
             width={480}
             height={347}
