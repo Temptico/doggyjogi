@@ -119,10 +119,11 @@ GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys on every push
 npx wrangler pages project create doggyjogi --production-branch main
 ```
 
-`public/_headers`: CSP (allows Meta Pixel and Cloudflare Web Analytics), HSTS, X-Frame-Options, Referrer-Policy,
+`public/_headers`: CSP (allows Meta Pixel), HSTS, X-Frame-Options, Referrer-Policy,
 Permissions-Policy, caching, and `X-Robots-Tag: noindex` on `*.pages.dev`. `public/_redirects`: 301s.
 
-Cloudflare Web Analytics: Workers & Pages > doggyjogi > Metrics > Web Analytics > Enable (cookieless).
+Cloudflare Web Analytics is not used (owner's decision 16.12.2026): it is not in the privacy policy and the CSP
+does not allow its script. To use it later, add it to the policy (src/i18n.ts) and to the CSP first.
 
 ## DNS (doggyjogi.com at GoDaddy), not done yet
 

@@ -433,7 +433,6 @@ const sl = {
         p: [
           'Tvojo odločitev na pasici o piškotkih shranimo v lokalno shrambo brskalnika (localStorage), da te ne sprašujemo znova.',
           'Meta Pixel se naloži šele, ko klikneš "Sprejmi". Takrat Meta nastavi svoje piškotke (npr. _fbp). Če klikneš "Zavrni", se Pixel ne naloži. Odločitev spremeniš s povezavo "Nastavitve piškotkov" v nogi strani.',
-          'Za statistiko obiska uporabljamo Cloudflare Web Analytics, ki ne uporablja piškotkov.',
         ],
       },
       {
@@ -871,7 +870,6 @@ const hr: Dict = {
         p: [
           'Tvoju odluku na traci o kolačićima spremamo u lokalnu pohranu preglednika (localStorage), da te ne pitamo ponovno.',
           'Meta Pixel učitava se tek kad klikneš "Prihvati". Tada Meta postavlja svoje kolačiće (npr. _fbp). Ako klikneš "Odbij", Pixel se ne učitava. Odluku mijenjaš poveznicom "Postavke kolačića" u podnožju stranice.',
-          'Za statistiku posjeta koristimo Cloudflare Web Analytics, koji ne koristi kolačiće.',
         ],
       },
       {

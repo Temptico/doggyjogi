@@ -134,8 +134,6 @@ export const config = {
     metaGraphVersion: 'v23.0',
     /** Google Search Console meta tag content (google-site-verification). Empty = no tag. */
     googleSiteVerification: '' as string,
-    /** Cloudflare Web Analytics is injected by Cloudflare Pages once enabled (cookieless). */
-    cloudflareWebAnalytics: true,
   },
 
   /** Omnisend: the contact gets this tag plus one per quiz answer; the segment is built on it in Omnisend. */
