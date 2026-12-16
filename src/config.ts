@@ -129,7 +129,7 @@ export const config = {
 
   measurement: {
     /** Meta Pixel (dataset) ID, public. Empty = no Pixel and no Conversions API call. */
-    metaPixelId: '' as string,
+    metaPixelId: '1706676944377750' as string,
     /** Graph API version for the Conversions API. */
     metaGraphVersion: 'v23.0',
     /** Google Search Console meta tag content (google-site-verification). Empty = no tag. */
