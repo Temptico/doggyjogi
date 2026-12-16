@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { config, type Lang } from '../config'
 import { dict, fill } from '../i18n'
 import { promises } from '../promises'
@@ -12,6 +12,9 @@ type Status = 'idle' | 'sending' | 'error' | 'rate'
 /**
  * Waitlist form. With JavaScript it posts JSON to /api/waitlist and moves to /hvala; without it the browser
  * posts the same fields as a normal form and the Function redirects. Quiz answers travel as hidden fields.
+ * Without JavaScript the browser's own validation checks the fields (noValidate is set only once the script runs),
+ * and when the Function still refuses the post it redirects to #<id>-invalid, -server or -rate: the matching
+ * message below is hidden until it is the :target.
  */
 /** Cookie banner decision (public/consent.js). Only "accepted" lets the Function send the Lead to Meta. */
 function hasAdsConsent(): boolean {
@@ -41,6 +44,10 @@ export function WaitlistForm({
   const [spareCover, setSpareCover] = useState(false)
   const [errors, setErrors] = useState<{ email?: string; consent?: string }>({})
   const [status, setStatus] = useState<Status>('idle')
+  const formRef = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    if (formRef.current) formRef.current.noValidate = true
+  }, [])
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -89,7 +96,12 @@ export function WaitlistForm({
   if (answers) Object.assign(hidden, answers)
 
   return (
-    <form action={config.links.api} method="post" noValidate onSubmit={onSubmit} className="space-y-4">
+    <form ref={formRef} action={config.links.api} method="post" onSubmit={onSubmit} className="space-y-4">
+      {(['invalid', 'server', 'rate'] as const).map((k) => (
+        <p key={k} id={`${id}-${k}`} className="hidden rounded-xl border-2 border-error p-3 text-sm font-semibold text-error target:block">
+          {t.errors[k]}
+        </p>
+      ))}
       {Object.entries(hidden).map(([k, v]) => (
         <input key={k} type="hidden" name={k} value={String(v)} />
       ))}

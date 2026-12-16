@@ -32,8 +32,8 @@ import {
   WashSection,
 } from "../components/Upgrade";
 import { WaitlistForm } from "../components/WaitlistForm";
-import { promises } from "../promises";
 import { config } from "../config";
+import { faqItems } from "../faq";
 import { dict, fill } from "../i18n";
 import type { PageProps } from "../pageLoaders";
 import type { QuizAnswers, QuizResult } from "../quiz";
@@ -62,61 +62,51 @@ export default function HomePage({ route }: PageProps) {
     result: QuizResult;
   }>();
 
-  // FAQ: the base list plus answers that depend on switched-on promises (src/promises.ts).
-  const u = t.upgrade.faq;
-  const faqItems = t.faq.items.map((f, i) => ({
-    q: f.q,
-    // Item 5 is delivery: with free shipping switched on, its answer says so.
-    a: i === 5 && promises.freeShipping ? u.shippingA : fill(f.a, vars),
-  }));
-  faqItems.push({
-    q: u.returnQ,
-    a:
-      promises.trialNights !== false
-        ? fill(u.returnTrialA, { n: promises.trialNights })
-        : u.returnA,
-  });
-  if (promises.foamWarrantyYears !== false)
-    faqItems.push({
-      q: u.warrantyQ,
-      a: fill(u.warrantyA, { n: promises.foamWarrantyYears }),
-    });
+  const faq = faqItems(lang);
 
   return (
     <Layout route={route}>
       <TrustBar lang={lang} />
 
-      {/* 1. Hero */}
+      {/* 1. Hero. Source order = phone order: title, animation, call to action, then the details.
+          From md up the text is placed in the left column in its reading order and the animation on the right. */}
       <section
         id="hero"
-        className="container-page grid gap-8 pt-8 pb-14 sm:pt-14 md:grid-cols-2 md:items-center"
+        className="container-page grid pt-8 pb-14 sm:pt-14 md:grid-cols-2 md:gap-x-8"
       >
-        <div>
-          <p className="eyebrow mb-3">{t.hero.eyebrow}</p>
-          <h1 className="mb-4 text-4xl leading-tight font-semibold sm:text-5xl">
-            {t.hero.title}
-          </h1>
-          <p className="mb-4 text-lg leading-relaxed text-muted">
-            {fill(t.hero.subtitle, vars)}
-          </p>
-          <HeroProof lang={lang} />
-          <a href="#kviz" className="btn-primary w-full text-lg sm:w-auto">
-            {t.hero.cta}
-          </a>
-          <p className="mt-4 flex items-start gap-2 font-semibold">
-            <Sparkles
-              className="mt-0.5 h-5 w-5 shrink-0 text-plum"
-              aria-hidden="true"
-            />
-            {fill(t.hero.earlyBird, early)}
-          </p>
+        <p className="eyebrow mb-3 md:col-start-1 md:row-start-1">
+          {t.hero.eyebrow}
+        </p>
+        <h1 className="mb-5 text-4xl leading-tight font-semibold sm:text-5xl md:col-start-1 md:row-start-2 md:mb-4">
+          {t.hero.title}
+        </h1>
+        <div className="mb-5 md:col-start-2 md:row-span-6 md:row-start-1 md:mb-0 md:self-center">
+          <HeroAnimation
+            label={t.hero.animationAlt}
+            play={t.hero.play}
+            pause={t.hero.pause}
+            replay={t.hero.replay}
+          />
         </div>
-        <HeroAnimation
-          label={t.hero.animationAlt}
-          play={t.hero.play}
-          pause={t.hero.pause}
-          replay={t.hero.replay}
-        />
+        <a
+          href="#kviz"
+          className="btn-primary w-full text-lg sm:w-auto sm:justify-self-start md:col-start-1 md:row-start-5"
+        >
+          {t.hero.cta}
+        </a>
+        <p className="mt-4 flex items-start gap-2 font-semibold md:col-start-1 md:row-start-6">
+          <Sparkles
+            className="mt-0.5 h-5 w-5 shrink-0 text-plum"
+            aria-hidden="true"
+          />
+          {fill(t.hero.earlyBird, early)}
+        </p>
+        <p className="mt-7 mb-4 text-lg leading-relaxed text-muted md:col-start-1 md:row-start-3 md:mt-0">
+          {fill(t.hero.subtitle, vars)}
+        </p>
+        <div className="md:col-start-1 md:row-start-4">
+          <HeroProof lang={lang} />
+        </div>
       </section>
 
       {/* 2. Problem */}
@@ -235,10 +225,10 @@ export default function HomePage({ route }: PageProps) {
               <caption className="sr-only">{t.sizes.caption}</caption>
               <thead className="border-b border-line text-sm text-muted">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold sm:px-6">
+                  <th scope="col" className="w-px px-4 py-3 font-semibold sm:w-auto sm:px-6">
                     {t.sizes.colSize}
                   </th>
-                  <th scope="col" className="px-4 py-3 font-semibold sm:px-6">
+                  <th scope="col" className="w-px py-3 pr-4 font-semibold sm:w-auto sm:px-6">
                     {t.sizes.colDims}
                   </th>
                   <th scope="col" className="px-4 py-3 font-semibold sm:px-6">
@@ -261,7 +251,7 @@ export default function HomePage({ route }: PageProps) {
                     >
                       {s.id}
                     </th>
-                    <td className="px-4 py-4 whitespace-nowrap sm:px-6">
+                    <td className="py-4 pr-4 whitespace-nowrap sm:px-6">
                       {s.length} x {s.width} cm
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap sm:px-6">
@@ -361,7 +351,7 @@ export default function HomePage({ route }: PageProps) {
           <h2 id="vprasanja" className="mb-8 text-3xl font-semibold">
             {t.faq.title}
           </h2>
-          <Faq items={faqItems} />
+          <Faq items={faq} />
         </div>
       </section>
 
@@ -388,7 +378,7 @@ export default function HomePage({ route }: PageProps) {
           </div>
         </div>
       </section>
-      <StickyCta lang={lang} hideOn={["hero", "kviz", "prijava"]} />
+      <StickyCta lang={lang} hideOn={["hero", "kviz", "prijava", "noga"]} />
     </Layout>
   );
 }

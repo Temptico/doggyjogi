@@ -12,7 +12,7 @@ import {
   Moon,
   Layers3,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { config, type Lang } from "../config";
 import { dict, fill } from "../i18n";
 import { promises, proof } from "../promises";
@@ -59,15 +59,34 @@ function trustItems(lang: Lang) {
   return items.slice(0, 4);
 }
 
-/** Thin bar right under the header. On phones it scrolls sideways (no auto-rotation, so nothing moves on its own). */
+/**
+ * Thin bar right under the header. On phones it scrolls sideways (no auto-rotation, so nothing moves on its own):
+ * the right edge fades out to show there is more, and while the list overflows it can be focused and scrolled
+ * with the keyboard.
+ */
 export function TrustBar({ lang }: { lang: Lang }) {
   const t = dict[lang].upgrade;
+  const list = useRef<HTMLUListElement>(null);
+  const [scrollable, setScrollable] = useState(false);
+  useEffect(() => {
+    const el = list.current;
+    if (!el || !("ResizeObserver" in window)) return;
+    const ro = new ResizeObserver(() =>
+      setScrollable(el.scrollWidth > el.clientWidth + 1),
+    );
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
     <section
       aria-label={t.trustLabel}
       className="border-b border-line bg-white"
     >
-      <ul className="container-page flex snap-x gap-6 overflow-x-auto py-2.5 text-sm font-semibold whitespace-nowrap [scrollbar-width:none] md:justify-between">
+      <ul
+        ref={list}
+        tabIndex={scrollable ? 0 : undefined}
+        className={`${scrollable ? "trust-fade " : ""}container-page flex snap-x gap-6 overflow-x-auto py-2.5 pr-12 text-sm font-semibold whitespace-nowrap [scrollbar-width:none] md:justify-between md:pr-8`}
+      >
         {trustItems(lang).map(({ icon: Icon, text }) => (
           <li
             key={text}
@@ -86,7 +105,7 @@ export function TrustBar({ lang }: { lang: Lang }) {
 export function HeroProof({ lang }: { lang: Lang }) {
   const t = dict[lang].upgrade;
   return (
-    <div className="mb-6">
+    <div className="md:mb-6">
       {proof.reviewCount > 0 && (
         <p className="mb-3 flex items-center gap-2 text-sm font-semibold">
           <span className="flex text-plum" aria-hidden="true">

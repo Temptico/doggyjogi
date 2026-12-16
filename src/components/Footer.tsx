@@ -8,10 +8,11 @@ export function Footer({ route }: { route: Route }) {
   const t = dict[route.lang]
   const email = config.contact.email
   return (
-    <footer className="on-plum bg-plum text-white">
+    <footer id="noga" className="on-plum bg-plum text-white">
       <div className="container-page grid gap-8 py-10 sm:grid-cols-2">
         <div className="space-y-3">
           <Logo onPlum />
+          {/* No full stop in the copy: the company name ends with one ("j.d.o.o."). */}
           <p className="text-sm text-plum-soft">{fill(t.footer.brandOf, { company: config.company.legalName })}</p>
         </div>
         <div className="space-y-2 text-sm">

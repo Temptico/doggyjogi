@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react'
  * Hero animation: a dog walks in, steps onto the bed and lies down (10 s video made with Gemini, no sound,
  * 960x540 H.264, about 470 KB; poster = the last frame, about 18 KB). The poster is what loads first; the video loads
  * only when it is played. It plays once when the hero is visible, unless prefers-reduced-motion is set.
- * A button pauses, plays and replays it (WCAG 2.2.2).
+ * A button pauses, plays and replays it (WCAG 2.2.2). The file is served by functions/media/[name].ts, which adds
+ * the byte-range support iPhones need to play a video.
  */
 type State = 'idle' | 'playing' | 'paused' | 'ended'
 
@@ -46,7 +47,7 @@ export function HeroAnimation({ label, play, pause, replay }: { label: string; p
       <video
         ref={video}
         className="h-full w-full object-cover"
-        src="/images/dog-walks-in.mp4"
+        src="/media/dog-walks-in.mp4"
         poster="/images/dog-walks-in.webp"
         width={960}
         height={540}

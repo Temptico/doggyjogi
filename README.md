@@ -26,12 +26,16 @@ for the waitlist.
   Search Console tag, Omnisend tag names).
 - `src/i18n.ts`: every visible text, SL and HR side by side.
 - `src/routes.ts`: every page, derived from config. Each route has an HTML entry file (identical copies of
-  `index.html`: `hr.html`, `zasebnost.html`, `hr/privatnost.html`, `hvala.html`, `hr/hvala.html`, `404.html`).
+  `index.html`: `hr.html`, `zasebnost.html`, `hr/privatnost.html`, `hvala.html`, `hr/hvala.html`, `404.html`,
+  `hr/404.html`; Cloudflare Pages serves the nearest `404.html`, so `/hr/...` gets the Croatian one).
 - `src/quiz.ts`: size and model logic (Z robom if the dog sleeps curled up, likes to lean or is a senior) and Omnisend tags, shared by the page and the Function.
 - `seo.ts`: title, description, canonical, hreflang (sl, hr, x-default), OG/Twitter, JSON-LD (Organization +
-  WebSite), `sitemap.xml` (lastmod from git), `robots.txt`, `llms.txt`.
+  WebSite + FAQPage from `src/faq.ts`), `sitemap.xml` (lastmod from git), `robots.txt`, `llms.txt`.
 - Only the home pages (`INTERACTIVE` in `src/routes.ts`) load the app JavaScript (quiz and form). The other
   pages are plain HTML. Every page loads `public/consent.js` (2 KB): consent banner, Meta Pixel, events.
+- `functions/media/[name].ts` serves the hero video (`/media/dog-walks-in.mp4`, the file in `public/images`) with
+  HTTP Range support. Pages answers Range requests for static files with the whole file, and iPhones do not play
+  a video without partial responses. The local dev and preview servers map `/media/` to `/images/`.
 - `scripts/check-dist.js` fails the build on en/em dashes, visible TODOs, an invalid `VITE_PREVIEW`, and, in a
   production build, any placeholder in square brackets.
 - URLs have no trailing slash.
@@ -56,7 +60,8 @@ No stock photos of other brands.
 
 ## Waitlist: `/api/waitlist`
 
-`functions/api/waitlist.ts` accepts the form (JSON from the page, or a normal form post without JavaScript),
+`functions/api/waitlist.ts` accepts the form (JSON from the page, or a normal form post without JavaScript; a
+refused form post is redirected to `#final-form-invalid|server|rate`, a message in the bottom form),
 checks honeypot, e-mail, consent and a per-IP rate limit (5 per 10 minutes per isolate), then:
 
 1. Omnisend: `POST /v5/contacts`, status `subscribed` with a consent record (source, time, IP, user agent),

@@ -215,7 +215,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const lang: Lang = data.lang === 'hr' ? 'hr' : 'sl'
   const thanks = new URL(config.links.thanks[lang], request.url).toString()
   const home = new URL(config.links.home[lang], request.url).toString()
-  const fail = (error: string, status: number) => (isForm ? Response.redirect(`${home}#prijava`, 303) : json({ ok: false, error }, status))
+  // A refused form post (no JavaScript) goes back to the bottom form, to the message WaitlistForm shows for it.
+  const fail = (error: 'email' | 'consent' | 'rate' | 'server', status: number) =>
+    isForm
+      ? Response.redirect(`${home}#final-form-${error === 'rate' || error === 'server' ? error : 'invalid'}`, 303)
+      : json({ ok: false, error }, status)
 
   // Honeypot filled: answer as if it worked, store nothing.
   if (typeof data.website === 'string' && data.website.trim()) {

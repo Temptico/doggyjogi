@@ -44,7 +44,9 @@ export const routes: Route[] = [
   route(links.privacy.hr, 'privacy', 'hr'),
   route(links.thanks.sl, 'thanks', 'sl'),
   route(links.thanks.hr, 'thanks', 'hr'),
+  // Cloudflare Pages serves the nearest 404.html up the path, so /hr/... gets the Croatian one.
   route('/404', 'notFound', 'sl'),
+  route('/hr/404', 'notFound', 'hr'),
 ]
 
 export const routeByFile = (file: string) => routes.find((r) => r.file === file.replace(/\\/g, '/'))

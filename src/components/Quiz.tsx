@@ -20,7 +20,7 @@ import {
 } from '../quiz'
 import { promises } from '../promises'
 import { track } from '../tracking'
-import { BreedBed } from './BreedBed'
+import { BED_BOLSTER, BreedBed } from './BreedBed'
 import { WaitlistForm } from './WaitlistForm'
 
 const STEPS = ['name', 'breed', 'weight', 'length', 'age', 'sleep', 'joints', 'urine', 'budget'] as const
@@ -59,8 +59,17 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
   const step: Step = STEPS[index]
 
   // Move focus to the new question (not on first render), so keyboard and screen reader users follow along.
+  // Focus does not scroll; the card scrolls into place only when its top is hidden (under the header or above
+  // the screen), so the page does not jump between questions of different height.
   useEffect(() => {
-    if (moved.current) headingRef.current?.focus()
+    if (!moved.current) return
+    const h = headingRef.current
+    if (!h) return
+    h.focus({ preventScroll: true })
+    const card = h.closest<HTMLElement>('[data-quiz-card]')
+    if (!card) return
+    const top = card.getBoundingClientRect().top
+    if (top < 72 || top > innerHeight * 0.6) card.scrollIntoView({ block: 'start' })
   }, [index, done])
 
   const set = (patch: Partial<Draft>) => {
@@ -77,6 +86,8 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
     if (!started) {
       setStarted(true)
       track('QuizStart')
+      // The next question shows the bed: fetch its image now, so it is there when the question opens.
+      new Image().src = BED_BOLSTER
     }
     if (index < STEPS.length - 1) {
       setIndex(index + 1)
@@ -154,7 +165,8 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
         e.preventDefault()
         next()
       }}
-      className="on-light rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-8"
+      data-quiz-card
+      className="on-light scroll-mt-20 rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-8"
     >
       <div className="mb-6">
         <p className="mb-2 text-sm font-semibold text-muted">{progressText}</p>
@@ -166,10 +178,12 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
           aria-valuenow={progress}
           className="h-2.5 overflow-hidden rounded-full bg-plum-soft"
         >
-          <div className="h-full rounded-full bg-plum transition-[width]" style={{ width: `${progress}%` }} />
+          <div className="h-full rounded-full bg-plum transition-[width] duration-300 ease-out motion-reduce:transition-none" style={{ width: `${progress}%` }} />
         </div>
       </div>
 
+      {/* Keyed by step: each question fades in (see .dj-step-in in index.css). */}
+      <div key={step} className="dj-step-in">
       <h3 ref={headingRef} tabIndex={-1} id={questionId} className="mb-5 text-2xl font-semibold outline-none sm:text-3xl">
         {step === 'name' || step === 'breed' || step === 'weight' || step === 'length' ? (
           <label htmlFor={`quiz-${step}`}>{title}</label>
@@ -306,6 +320,7 @@ export function Quiz({ lang, onComplete }: { lang: Lang; onComplete: (a: QuizAns
           {t.pick}
         </p>
       )}
+      </div>
 
       <div className="mt-6 flex gap-3">
         {index > 0 && (
@@ -340,7 +355,7 @@ function QuizResultView({
   const name = answers.dogName
 
   return (
-    <div className="on-light rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-8">
+    <div data-quiz-card className="on-light dj-step-in scroll-mt-20 rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-8">
       <p className="eyebrow mb-2">{t.eyebrow}</p>
       <div className="grid gap-6 sm:grid-cols-2 sm:items-start">
         <div>

@@ -30,6 +30,7 @@ const sl = {
     skip: 'Na vsebino',
     cta: 'Rezerviraj mesto',
     language: 'Jezik',
+    languageFooter: 'Jezik (noga)',
     home: 'DoggyJogi, domača stran',
   },
   hero: {
@@ -360,6 +361,7 @@ const sl = {
     errors: {
       email: 'Vpiši veljaven e-naslov.',
       consent: 'Za prijavo potrdi, da želiš prejemati e-pošto.',
+      invalid: 'Prijava ni uspela. Vpiši veljaven e-naslov, označi soglasje in poskusi znova.',
       server: 'Prijava ni uspela. Poskusi znova čez nekaj trenutkov.',
       rate: 'Preveč poskusov. Poskusi znova čez nekaj minut.',
     },
@@ -375,7 +377,7 @@ const sl = {
     contact: 'Kontakt',
     privacy: 'Politika zasebnosti',
     cookies: 'Nastavitve piškotkov',
-    brandOf: 'DoggyJogi je blagovna znamka podjetja {company}.',
+    brandOf: 'DoggyJogi je blagovna znamka podjetja {company}',
   },
   consent: {
     label: 'Piškotki',
@@ -468,6 +470,7 @@ const hr: Dict = {
     skip: 'Na sadržaj',
     cta: 'Rezerviraj mjesto',
     language: 'Jezik',
+    languageFooter: 'Jezik (podnožje)',
     home: 'DoggyJogi, početna stranica',
   },
   hero: {
@@ -796,6 +799,7 @@ const hr: Dict = {
     errors: {
       email: 'Upiši ispravnu e-mail adresu.',
       consent: 'Za prijavu potvrdi da želiš primati e-poštu.',
+      invalid: 'Prijava nije uspjela. Upiši ispravnu e-mail adresu, označi suglasnost i pokušaj ponovno.',
       server: 'Prijava nije uspjela. Pokušaj ponovno za nekoliko trenutaka.',
       rate: 'Previše pokušaja. Pokušaj ponovno za nekoliko minuta.',
     },
@@ -811,7 +815,7 @@ const hr: Dict = {
     contact: 'Kontakt',
     privacy: 'Politika privatnosti',
     cookies: 'Postavke kolačića',
-    brandOf: 'DoggyJogi je robna marka tvrtke {company}.',
+    brandOf: 'DoggyJogi je robna marka tvrtke {company}',
   },
   consent: {
     label: 'Kolačići',

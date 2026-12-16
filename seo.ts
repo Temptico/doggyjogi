@@ -1,12 +1,13 @@
 /**
  * Build-time SEO: <title>, meta description, canonical, hreflang (sl, hr, x-default), Open Graph and Twitter
- * tags, JSON-LD (Organization + WebSite, no Product or rating), sitemap.xml, robots.txt and llms.txt.
+ * tags, JSON-LD (Organization + WebSite + FAQPage, no Product or rating), sitemap.xml, robots.txt and llms.txt.
  * Everything is derived from src/config.ts, src/i18n.ts and src/routes.ts.
  */
 import { execFileSync } from 'node:child_process'
 import type { HtmlTagDescriptor } from 'vite'
 import { config, isPlaceholder, langs, type Lang } from './src/config.ts'
 import { dict, fill } from './src/i18n.ts'
+import { faqItems } from './src/faq.ts'
 import { counterpart, routes, type Route } from './src/routes.ts'
 
 const { siteUrl } = config
@@ -31,7 +32,7 @@ export function pageMeta(route: Route): PageMeta {
     case 'thanks':
       return { title: m.thanksTitle, description: m.thanksDescription, noindex: true }
     case 'notFound':
-      return { title: m.notFoundTitle, description: m.homeDescription, noindex: true }
+      return { title: m.notFoundTitle, description: fill(m.homeDescription, vars), noindex: true }
   }
 }
 
@@ -68,6 +69,16 @@ function jsonLd(route: Route) {
         name: config.siteName,
         inLanguage: langs.map((l) => (l === 'sl' ? 'sl-SI' : 'hr-HR')),
         publisher: { '@id': orgId },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url(route.path)}#faq`,
+        inLanguage: route.lang === 'sl' ? 'sl-SI' : 'hr-HR',
+        mainEntity: faqItems(route.lang).map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
       },
     ],
   }
@@ -111,6 +122,11 @@ export function headTags(route: Route): HtmlTagDescriptor[] {
       tags.push({ tag: 'link', attrs: { rel: 'alternate', hreflang: l, href: url(counterpart(route, l)) }, injectTo: 'head' })
     }
     tags.push({ tag: 'link', attrs: { rel: 'alternate', hreflang: 'x-default', href: url(counterpart(route, 'sl')) }, injectTo: 'head' })
+  }
+
+  // The hero poster is the largest element of the first screen: fetch it early and first.
+  if (route.kind === 'home') {
+    tags.push({ tag: 'link', attrs: { rel: 'preload', as: 'image', href: '/images/dog-walks-in.webp', fetchpriority: 'high' }, injectTo: 'head' })
   }
 
   const ld = jsonLd(route)

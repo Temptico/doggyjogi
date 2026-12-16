@@ -15,6 +15,9 @@ const DOG_POS: Record<Model, { left: string; top: string }> = {
   flat: { left: '24.4%', top: '5.7%' },
 }
 
+/** The bed render of the breed question, exported so the quiz can fetch it one step ahead. */
+export const BED_BOLSTER = '/images/breeds/bed-bolster.webp?v=2'
+
 export function BreedBed({ lang, breed, model, className = '' }: { lang: Lang; breed: string; model: Model; className?: string }) {
   const t = dict[lang].quiz.breed
   // A listed breed shows at once; free text (shown as the mixed-breed dog) only after typing pauses, so the

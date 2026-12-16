@@ -7,10 +7,10 @@ const label: Record<Lang, { short: string; name: string }> = {
   hr: { short: 'HR', name: 'Hrvatski' },
 }
 
-/** SL / HR links to the same page in the other language. */
+/** SL / HR links to the same page in the other language. onPlum = the footer copy, which gets its own label. */
 export function LangSwitch({ route, className = '', onPlum = false }: { route: Route; className?: string; onPlum?: boolean }) {
   return (
-    <nav aria-label={dict[route.lang].nav.language} className={className}>
+    <nav aria-label={onPlum ? dict[route.lang].nav.languageFooter : dict[route.lang].nav.language} className={className}>
       <ul className="flex items-center gap-1">
         {langs.map((l) => {
           const current = l === route.lang

@@ -28,6 +28,13 @@ const cleanUrls =
     next()
   }
 
+// /media/<name>.mp4 is a Pages Function in production (functions/media/[name].ts, adds byte ranges). The local
+// servers serve the same file straight from /images.
+const mediaFiles: Connect.NextHandleFunction = (req, _res, next) => {
+  if (req.url?.startsWith('/media/')) req.url = req.url.replace('/media/', '/images/')
+  next()
+}
+
 function seoPlugin(): Plugin {
   let preview = false
   return {
@@ -49,9 +56,11 @@ function seoPlugin(): Plugin {
       return { html: html.replace(/<html[^>]*>/, `<html ${attrs}>`), tags: headTags(route) }
     },
     configureServer(server) {
+      server.middlewares.use(mediaFiles)
       server.middlewares.use(cleanUrls(root))
     },
     configurePreviewServer(server) {
+      server.middlewares.use(mediaFiles)
       server.middlewares.use(cleanUrls(resolve(root, 'dist')))
     },
     buildStart() {
