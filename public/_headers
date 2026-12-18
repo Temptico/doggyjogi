@@ -7,10 +7,10 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
 
-# The same site on *.pages.dev (production and preview URLs) must not be indexed next to doggyjogi.com.
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
+# Per-deploy preview URLs must not be indexed next to doggyjogi.com. doggyjogi.pages.dev itself is readable
+# until the domain is attached (owner's decision 18.12.2026, so AI tools can read it); put its noindex back then:
+#   https://:project.pages.dev/*
+#     X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 

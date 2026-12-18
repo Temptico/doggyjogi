@@ -120,7 +120,7 @@ npx wrangler pages project create doggyjogi --production-branch main
 ```
 
 `public/_headers`: CSP (allows Meta Pixel), HSTS, X-Frame-Options, Referrer-Policy,
-Permissions-Policy, caching, and `X-Robots-Tag: noindex` on `*.pages.dev`. `public/_redirects`: 301s.
+Permissions-Policy, caching, and `X-Robots-Tag: noindex` on per-deploy `*.pages.dev` URLs (doggyjogi.pages.dev itself is readable until the domain is attached; restore its noindex then). `public/_redirects`: 301s.
 
 Cloudflare Web Analytics is not used (owner's decision 16.12.2026): it is not in the privacy policy and the CSP
 does not allow its script. To use it later, add it to the policy (src/i18n.ts) and to the CSP first.
